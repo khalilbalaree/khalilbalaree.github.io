@@ -2277,3 +2277,99 @@ html[data-theme="dark"] {
     animation: none;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Header: on wider screens, a compact capsule that hugs its contents, centred
+// ---------------------------------------------------------------------------
+
+@media (min-width: 576px) {
+  .navbar.fixed-top {
+    left: 0;
+    right: 0;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    // Concentric corners: the bar is 48px tall with a 24px radius, and the pills inside
+    // (search field, colour button) are 36px tall with an 18px radius, inset 6px on every side
+    height: 48px;
+    padding: 0;
+    border-radius: 24px;
+
+    > .container {
+      height: 100%;
+      gap: 0.25rem;
+      padding-left: 1.4rem;
+      padding-right: 6px;
+    }
+
+    > .container:has(.navbar-search) {
+      padding-left: 6px;
+    }
+
+    #navbar-search-input {
+      height: 36px;
+      border-radius: 18px;
+    }
+
+    #appearance-toggle {
+      height: 36px;
+      border-radius: 18px;
+    }
+
+    .appearance-container {
+      margin-left: 0.25rem;
+    }
+
+    // A hairline between the name (or search) and the links
+    .navbar-collapse {
+      flex-grow: 0;
+
+      &::before {
+        content: "";
+        align-self: center;
+        width: 1px;
+        height: 1.1rem;
+        margin: 0 0.9rem 0 0.75rem;
+        background-color: var(--glass-edge);
+      }
+    }
+  }
+}
+
+// Phones: the same concentric corners (52px bar, 26px radius; 40px pills inset 6px)
+@media (max-width: 575.98px) {
+  .navbar.fixed-top {
+    padding: 6px 0;
+    border-radius: 26px;
+
+    > .container {
+      padding-left: 6px;
+      padding-right: 6px;
+    }
+
+    > .container:not(:has(.navbar-search)) .navbar-brand.title {
+      margin-left: 0.9rem;
+    }
+
+    #navbar-search-input {
+      height: 40px;
+      border-radius: 20px;
+    }
+
+    .navbar-toggler {
+      width: 40px;
+      height: 40px;
+    }
+  }
+}
+
+// Smooth (squircle) corners on the header and the pills inside it, where supported;
+// other browsers keep the plain rounded corners
+@supports (corner-shape: squircle) {
+  .navbar.fixed-top,
+  .navbar.fixed-top::before,
+  .navbar.fixed-top #navbar-search-input,
+  .navbar.fixed-top #appearance-toggle,
+  .navbar.fixed-top .navbar-toggler {
+    corner-shape: squircle;
+  }
+}
