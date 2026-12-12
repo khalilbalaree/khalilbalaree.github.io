@@ -465,14 +465,60 @@
       return;
     }
 
-    // He walks in from one side as the page opens
-    dir = Math.random() < 0.5 ? -1 : 1;
-    x = dir > 0 ? -W : window.innerWidth;
-    y = rand(0.35, 0.85) * (maxY() - minY()) + minY();
-    a = dir > 0 ? rand(-0.35, 0.35) : Math.PI + rand(-0.35, 0.35);
+    // Picking up where he left off on the previous page (this tab only)
+    var KEY = "ua-walker";
+    function save() {
+      try {
+        sessionStorage.setItem(
+          KEY,
+          JSON.stringify({
+            x: x,
+            y: y,
+            a: a,
+            dir: dir,
+            state: state,
+            left: Math.max(0, until - performance.now()),
+            entering: entering,
+            at: Date.now(),
+          })
+        );
+      } catch (e) {}
+    }
+    var saved = null;
+    try {
+      saved = JSON.parse(sessionStorage.getItem(KEY) || "null");
+    } catch (e) {}
+    // An old note (tab left for ages) counts as a fresh visit
+    if (saved && (typeof saved.x !== "number" || Date.now() - saved.at > 30 * 60 * 1000)) saved = null;
+
     turn = 0;
-    setState("walk", performance.now());
+    if (saved) {
+      entering = !!saved.entering;
+      dir = saved.dir < 0 ? -1 : 1;
+      a = typeof saved.a === "number" ? saved.a : dir > 0 ? 0 : Math.PI;
+      x = entering ? saved.x : Math.min(Math.max(saved.x, 0), maxX());
+      y = Math.min(Math.max(saved.y, minY()), maxY());
+      var keep = { walk: 1, sit: 1, sleep: 1 }[saved.state] ? saved.state : "walk";
+      var now0 = performance.now();
+      state = keep;
+      el.classList.toggle("walking", keep === "walk");
+      el.classList.toggle("sitting", keep === "sit");
+      el.classList.toggle("sleeping", keep === "sleep");
+      speed = rand(38, 72);
+      until = now0 + Math.max(400, saved.left || 0);
+    } else {
+      // First page of the visit: he walks in from one side
+      dir = Math.random() < 0.5 ? -1 : 1;
+      x = dir > 0 ? -W : window.innerWidth;
+      y = rand(0.35, 0.85) * (maxY() - minY()) + minY();
+      a = dir > 0 ? rand(-0.35, 0.35) : Math.PI + rand(-0.35, 0.35);
+      setState("walk", performance.now());
+    }
     place();
+    // No fade-in when he was already here a moment ago
+    if (saved) el.classList.add("no-fade");
+    window.addEventListener("pagehide", save);
+    window.addEventListener("beforeunload", save);
     el.classList.add("out");
     raf = requestAnimationFrame(tick);
 
@@ -499,7 +545,8 @@
       place();
     });
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && !raf) {
+      if (document.hidden) save();
+      else if (!raf) {
         last = 0;
         raf = requestAnimationFrame(tick);
       }

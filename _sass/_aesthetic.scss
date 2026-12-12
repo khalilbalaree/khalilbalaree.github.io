@@ -1036,6 +1036,10 @@ html.aurora-storm {
     transition: opacity 0.4s ease;
   }
 
+  &.no-fade {
+    transition: none;
+  }
+
   &:focus-visible {
     outline: 2px solid var(--global-theme-color);
     outline-offset: 2px;
