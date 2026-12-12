@@ -5,9 +5,11 @@ layout: default
   <header class="post-header">
     <h1 class="post-title about-title">
       {% if site.title == 'blank' %}
-        <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-        {{ site.last_name }}
-        <span class="name-zh" lang="zh">吴子隽</span>
+        <span class="name-first font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
+        <span class="name-last">{{ site.last_name }}</span>
+        <span class="name-zh" lang="zh"
+          ><span class="zh-mask"><span class="zh-chars">吴子隽</span></span></span
+        >
       {% else %}
         {{ site.title }}
       {% endif %}

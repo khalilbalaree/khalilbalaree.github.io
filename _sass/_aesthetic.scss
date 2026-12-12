@@ -80,37 +80,145 @@ body {
 // ---------------------------------------------------------------------------
 
 .post-header .about-title {
-  font-family: $font-display;
-  font-size: 4.4rem;
-  font-weight: 300;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.22em;
   margin-top: 0.75rem;
+  font-family: $font-display;
+  font-size: clamp(3rem, 7.2vw, 5rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
 
-  .font-weight-bold {
-    font-weight: 600 !important;
+  .name-first {
+    font-weight: 620 !important;
+    font-variation-settings: "SOFT" 0;
   }
 
-  // Chinese name: same size, set off in the accent colour
-  span:lang(zh),
-  .name-zh {
-    margin-left: 0.15em;
-    color: var(--global-theme-color);
-    font-family: $font-body;
+  // The surname in italic: a quieter second voice
+  .name-last {
+    font-style: italic;
     font-weight: 300;
-    letter-spacing: 0.02em;
+    letter-spacing: -0.02em;
+  }
+
+  // Chinese name in a matching serif, set off by a fine rule
+  .name-zh {
+    position: relative;
+    align-self: center;
+    margin-left: 0.18em;
+    padding-left: 0.55em;
+    color: var(--global-theme-color);
+    font-family: "Noto Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", serif;
+    font-size: 0.5em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    transform: translateY(0.08em);
+
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.05em;
+      bottom: 0.05em;
+      width: 1px;
+      background-color: currentColor;
+      opacity: 0.45;
+    }
+  }
+
+  // The name settles into place as the page opens
+  > span {
+    display: inline-block;
+    animation: name-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .name-last {
+    animation-delay: 0.08s;
+  }
+
+  // The Chinese name doesn't rise: the rule draws, then the characters slide
+  // out from behind it
+  > .name-zh {
+    animation: none;
+
+    &::before {
+      transform-origin: 50% 50%;
+      animation: zh-rule 0.45s 0.35s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+    }
+  }
+
+  .zh-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    // room for the glyphs' full height and the letter-spacing after the last one
+    padding: 0.08em 0 0.08em;
+    margin: -0.08em 0;
+  }
+
+  .zh-mask,
+  .zh-chars {
+    color: inherit !important;
+  }
+
+  .zh-chars {
+    display: inline-block;
+    animation: zh-slide 0.85s 0.65s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+}
+
+@keyframes zh-rule {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes zh-slide {
+  from {
+    transform: translateX(-102%);
+  }
+  to {
+    transform: none;
   }
 }
 
 .post-header .desc {
-  margin-top: 0.75rem;
+  margin-top: 1.1rem;
+  color: var(--global-text-color-light);
   font-size: 1.02rem;
-  letter-spacing: 0;
+  letter-spacing: 0.005em;
+  animation: name-in 0.9s 0.26s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes name-in {
+  from {
+    opacity: 0;
+    translate: 0 0.35em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
 @media (max-width: 576px) {
   .post-header .about-title {
-    font-size: 2.7rem;
+    font-size: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-header .about-title > span,
+  .post-header .about-title .zh-chars,
+  .post-header .about-title .name-zh::before,
+  .post-header .desc {
+    animation: none;
   }
 }
 
