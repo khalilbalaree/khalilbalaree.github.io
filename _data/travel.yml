@@ -27,6 +27,7 @@
 - { name: Buffalo, country: United States, coords: [42.8864, -78.8784] }
 - { name: Boston, country: United States, coords: [42.3601, -71.0589] }
 - { name: Honolulu, country: United States, coords: [21.3069, -157.8581] }
+- { name: Cancún, country: Mexico, coords: [21.1619, -86.8515] }
 - { name: São Paulo, country: Brazil, coords: [-23.5505, -46.6333] }
 - { name: Rio de Janeiro, country: Brazil, coords: [-22.9068, -43.1729] }
 - { name: Rabat, country: Morocco, coords: [34.0209, -6.8498] }
