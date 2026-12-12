@@ -60,59 +60,61 @@ selected_papers: false
 
 <section class="about-section">
   <h2 class="section-heading">Education</h2>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">PhD in Computing Science</span>
-        <span class="ti-date">2022 – Present</span>
-      </div>
-      <div class="ti-place">University of Alberta</div>
-    </div>
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">MSc in Computing Science</span>
-        <span class="ti-date">2020 – 2022</span>
-      </div>
-      <div class="ti-place">University of Alberta</div>
-    </div>
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">BSc in Computing Science</span>
-        <span class="ti-date">2016 – 2020</span>
-      </div>
-      <div class="ti-place">University of Alberta</div>
-    </div>
-  </div>
+  <ol class="edu-path">
+    <li class="edu-step">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-date">2016 – 2020</span>
+      <span class="edu-title">BSc in Computing Science</span>
+      <span class="edu-place">University of Alberta</span>
+    </li>
+    <li class="edu-step">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-date">2020 – 2022</span>
+      <span class="edu-title">MSc in Computing Science</span>
+      <span class="edu-place">University of Alberta</span>
+    </li>
+    <li class="edu-step is-now">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-date">2022 – Present</span>
+      <span class="edu-title">PhD in Computing Science</span>
+      <span class="edu-place">University of Alberta</span>
+    </li>
+  </ol>
 </section>
 
 <section class="about-section">
   <h2 class="section-heading">Experience</h2>
-  <div class="timeline">
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">Machine Learning Researcher</span>
-        <span class="ti-date">2026</span>
+  <div class="exp-cards">
+    <article class="exp-card">
+      <div class="exp-top">
+        <span class="exp-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
+        <span class="exp-date">2026</span>
       </div>
-      <div class="ti-place">RBC Borealis, Vancouver</div>
-    </div>
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">Applied Scientist Intern</span>
-        <span class="ti-date">2024</span>
+      <h3 class="exp-title">Machine Learning Researcher</h3>
+      <div class="exp-place">RBC Borealis, Vancouver</div>
+    </article>
+    <article class="exp-card">
+      <div class="exp-top">
+        <span class="exp-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+        <span class="exp-date">2024</span>
       </div>
-      <div class="ti-place">Amazon Web Services, Vancouver</div>
-    </div>
-    <div class="timeline-item">
-      <div class="ti-header">
-        <span class="ti-title">Teaching Assistant</span>
+      <h3 class="exp-title">Applied Scientist Intern</h3>
+      <div class="exp-place">Amazon Web Services, Vancouver</div>
+    </article>
+    <article class="exp-card exp-card-wide">
+      <div class="exp-main">
+        <div class="exp-top">
+          <span class="exp-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
+        </div>
+        <h3 class="exp-title">Teaching Assistant</h3>
+        <div class="exp-place">University of Alberta</div>
       </div>
-      <div class="ti-place">University of Alberta</div>
-      <ul class="ti-courses">
-        <li>CMPUT 175 — Foundations of Computation</li>
-        <li>CMPUT 301 — Software Engineering</li>
-        <li>CMPUT 466 — Machine Learning</li>
+      <ul class="exp-courses">
+        <li><span>CMPUT 175</span> Foundations of Computation</li>
+        <li><span>CMPUT 301</span> Software Engineering</li>
+        <li><span>CMPUT 466</span> Machine Learning</li>
       </ul>
-    </div>
+    </article>
   </div>
 </section>
 

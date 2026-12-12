@@ -2015,3 +2015,265 @@ html[data-theme="dark"] {
     padding-right: 0.4rem;
   }
 }
+
+// ---------------------------------------------------------------------------
+// About page: Education as a path, Experience as cards, interests as tiles
+// ---------------------------------------------------------------------------
+
+// Education: three steps along one line, oldest to newest
+.about-page .edu-path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  // The line the steps sit on
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0.45rem;
+    left: 0.45rem;
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
+    background: linear-gradient(90deg, rgba(var(--global-theme-color-rgb), 0.15), rgba(var(--global-theme-color-rgb), 0.55));
+  }
+}
+
+.about-page .edu-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding-top: 1.7rem;
+
+  span {
+    color: inherit;
+  }
+}
+
+.about-page .edu-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--global-bg-color);
+  box-shadow: inset 0 0 0 2px var(--global-theme-color);
+}
+
+.about-page .edu-step.is-now .edu-node {
+  background: var(--global-theme-color);
+  box-shadow: 0 0 0 4px rgba(var(--global-theme-color-rgb), 0.18);
+  animation: edu-now 2.4s ease-in-out infinite;
+}
+
+@keyframes edu-now {
+  0%,
+  100% {
+    box-shadow: 0 0 0 4px rgba(var(--global-theme-color-rgb), 0.18);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(var(--global-theme-color-rgb), 0.06);
+  }
+}
+
+.about-page .edu-date {
+  color: var(--global-theme-color) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-page .edu-title {
+  color: var(--global-text-color) !important;
+  font-family: $font-display;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.about-page .edu-place {
+  color: var(--global-text-color-light) !important;
+  font-size: 0.93rem;
+}
+
+// Phones: the path runs down instead of across
+@media (max-width: 700px) {
+  .about-page .edu-path {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.3rem;
+
+    &::before {
+      top: 0.45rem;
+      bottom: 0.45rem;
+      left: 0.4rem;
+      right: auto;
+      width: 2px;
+      height: auto;
+      background: linear-gradient(180deg, rgba(var(--global-theme-color-rgb), 0.15), rgba(var(--global-theme-color-rgb), 0.55));
+    }
+  }
+
+  .about-page .edu-step {
+    padding: 0 0 0 1.9rem;
+  }
+
+  .about-page .edu-node {
+    top: 0.1rem;
+  }
+}
+
+// Experience: three cards, matching the research cards
+.about-page .exp-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.about-page .exp-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  background-color: var(--glass-card-bg);
+}
+
+.about-page .exp-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.about-page .exp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 10px;
+  background: rgba(var(--global-theme-color-rgb), 0.08);
+  box-shadow: inset 0 0 0 1px rgba(var(--global-theme-color-rgb), 0.12);
+  color: var(--global-theme-color) !important;
+  font-size: 0.95rem;
+
+  i::before {
+    color: inherit;
+  }
+}
+
+.about-page .exp-date {
+  color: var(--global-theme-color) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-page .exp-title {
+  margin: 0 0 0.2rem;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+
+.about-page .exp-place {
+  color: var(--global-text-color-light);
+  font-size: 0.93rem;
+}
+
+.about-page .exp-courses {
+  margin: 0.75rem 0 0;
+  padding: 0.7rem 0 0;
+  border-top: 1px solid var(--glass-edge);
+  list-style: none;
+
+  li {
+    color: var(--global-text-color-light);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  span {
+    margin-right: 0.3rem;
+    color: var(--global-text-color);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// Beyond Research: the interests become three small tiles beside the map
+.about-page .interest-row {
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.about-page .interest-item {
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 14px;
+  background-color: var(--glass-card-bg);
+
+  & + .interest-item {
+    border-top: 1px solid var(--glass-edge);
+  }
+
+  .interest-icon {
+    border-radius: 10px;
+    background: rgba(var(--global-theme-color-rgb), 0.08);
+    box-shadow: inset 0 0 0 1px rgba(var(--global-theme-color-rgb), 0.12);
+  }
+}
+
+// Teaching: one full-width card, the courses set beside the title
+.about-page .exp-card-wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: end;
+
+  .exp-courses {
+    margin: 0;
+    padding: 0 0 0 1.1rem;
+    border-top: 0;
+    border-left: 1px solid var(--glass-edge);
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+
+    .exp-courses {
+      margin-top: 0.75rem;
+      padding: 0.7rem 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--glass-edge);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-page .edu-step.is-now .edu-node {
+    animation: none;
+  }
+}

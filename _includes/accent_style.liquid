@@ -80,6 +80,28 @@
     --global-hover-color: #ffffff;
     --map-visited: rgba(232, 234, 230, 0.3);
   }
+  /* One hue: the aurora glow, heading rules and reading bar use only the theme colour */
+  :root {
+    --aurora-a: rgba(var(--global-theme-color-rgb), 0.2) !important;
+    --aurora-b: rgba(var(--global-theme-color-rgb), 0.12) !important;
+    --aurora-c: rgba(var(--global-theme-color-rgb), 0.08) !important;
+  }
+  html[data-theme='dark'] {
+    --aurora-a: rgba(var(--global-theme-color-rgb), 0.16) !important;
+    --aurora-b: rgba(var(--global-theme-color-rgb), 0.1) !important;
+    --aurora-c: rgba(var(--global-theme-color-rgb), 0.07) !important;
+  }
+  html.aurora-storm {
+    --aurora-a: rgba(var(--global-theme-color-rgb), 0.45) !important;
+    --aurora-b: rgba(var(--global-theme-color-rgb), 0.32) !important;
+    --aurora-c: rgba(var(--global-theme-color-rgb), 0.24) !important;
+  }
+  .about-page .section-heading::after {
+    background: linear-gradient(90deg, rgba(var(--global-theme-color-rgb), 0.5), var(--global-divider-color)) !important;
+  }
+  .read-bar {
+    background: var(--global-theme-color) !important;
+  }
   /* Ink is plain: no aurora glow, and the spots that otherwise add violet stay monochrome */
   html[data-accent='ink'] body::before,
   html[data-accent='ink'] .about-page .focus-card::before,

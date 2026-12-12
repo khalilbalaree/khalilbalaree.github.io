@@ -102,9 +102,11 @@
         return parseFloat(s);
       });
       if (parts.length === 3 && !parts.some(isNaN)) colA = parts;
-      colB = dark ? [170, 150, 255] : [110, 90, 220];
-      // With the ink colour the ribbon stays monochrome: black on light, grey on dark
-      if (document.documentElement.getAttribute("data-accent") === "ink") colB = dark ? [150, 155, 165] : [90, 95, 105];
+      // The second layer is a softer shade of the same colour, so the ribbon stays one hue
+      var toward = dark ? 0 : 255;
+      colB = colA.map(function (v) {
+        return Math.round(v + (toward - v) * 0.35);
+      });
     }
     readColours();
     new MutationObserver(readColours).observe(document.documentElement, {
