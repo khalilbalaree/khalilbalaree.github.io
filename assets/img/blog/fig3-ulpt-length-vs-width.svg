@@ -1,15 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="With the same parameter budget, a short full-width prompt uses few positions of high dimension while a long low-dimensional prompt uses many positions of low dimension; the long low-dimensional prompt yields higher task performance.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" role="img" aria-label="With the same parameter budget, a short full-width prompt uses few positions of high dimension while a long low-dimensional prompt uses many positions of low dimension; the long low-dimensional prompt yields higher task performance.">
+  <style>
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.f-title{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.f-acc{fill:#0f6e6a}.f-mut{fill:#646b78}.f-line{fill:#a3a7ad}.f-none{fill:none}
+.f-soft{fill:rgba(22,26,34,.05)}.f-soft2{fill:rgba(22,26,34,.08)}
+.f-acc0{fill:rgba(15,110,106,.07)}.f-acc1{fill:rgba(15,110,106,.12)}.f-acc2{fill:rgba(15,110,106,.18)}
+.f-bad{fill:#d64550}.s-acc{stroke:#0f6e6a}.s-line{stroke:#a3a7ad}.s-bad{stroke:#d64550}
+@media (prefers-color-scheme:dark){
+svg{background:#0a0e17}
+.f-acc{fill:#6ee7c8}.f-mut{fill:#9aa3ad}.f-line{fill:#5b6370}
+.f-soft{fill:rgba(232,234,230,.05)}.f-soft2{fill:rgba(232,234,230,.08)}
+.f-acc0{fill:rgba(110,231,200,.07)}.f-acc1{fill:rgba(110,231,200,.12)}.f-acc2{fill:rgba(110,231,200,.18)}
+.f-bad{fill:#ff7b82}.s-acc{stroke:#6ee7c8}.s-line{stroke:#5b6370}.s-bad{stroke:#ff7b82}
+}
+  </style>
   <!-- title -->
-  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#9aa0a6">Same parameter budget, spent two ways</text>
+  <text class="f-mut f-title" x="360" y="26" text-anchor="middle" font-size="18" font-weight="500">Same parameter budget, spent two ways</text>
 
   <!-- divider, broken by an equals sign: the two sides spend the same budget -->
-  <line x1="360" y1="46" x2="360" y2="116" stroke="#888" stroke-opacity="0.3" stroke-dasharray="4 5"/>
-  <text x="360" y="140" text-anchor="middle" font-size="20" font-weight="700" fill="#9aa0a6">=</text>
-  <line x1="360" y1="152" x2="360" y2="236" stroke="#888" stroke-opacity="0.3" stroke-dasharray="4 5"/>
+  <line class="s-line" x1="360" y1="46" x2="360" y2="116" stroke-opacity="0.3" stroke-dasharray="4 5"/>
+  <text class="f-mut f-title" x="360" y="140" text-anchor="middle" font-size="22" font-weight="500">=</text>
+  <line class="s-line" x1="360" y1="152" x2="360" y2="236" stroke-opacity="0.3" stroke-dasharray="4 5"/>
 
   <!-- ===== LEFT: short prompt, full width (few tall vectors) ===== -->
-  <text x="180" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#9aa0a6">Short prompt · full width</text>
-  <g fill="#88888833" stroke="#888">
+  <text class="f-mut" x="180" y="60" text-anchor="middle" font-size="14" font-weight="600">Short prompt · full width</text>
+  <g class="f-soft2 s-line">
     <!-- col 1 -->
     <rect x="157" y="74" width="12" height="12"/><rect x="157" y="89" width="12" height="12"/><rect x="157" y="104" width="12" height="12"/><rect x="157" y="119" width="12" height="12"/><rect x="157" y="134" width="12" height="12"/><rect x="157" y="149" width="12" height="12"/><rect x="157" y="164" width="12" height="12"/><rect x="157" y="179" width="12" height="12"/>
     <!-- col 2 -->
@@ -17,12 +32,12 @@
     <!-- col 3 -->
     <rect x="191" y="74" width="12" height="12"/><rect x="191" y="89" width="12" height="12"/><rect x="191" y="104" width="12" height="12"/><rect x="191" y="119" width="12" height="12"/><rect x="191" y="134" width="12" height="12"/><rect x="191" y="149" width="12" height="12"/><rect x="191" y="164" width="12" height="12"/><rect x="191" y="179" width="12" height="12"/>
   </g>
-  <text x="180" y="212" text-anchor="middle" font-size="12" fill="#9aa0a6">few positions × full dim</text>
-  <text x="180" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#9aa0a6">= 24 trainable values</text>
+  <text class="f-mut" x="180" y="212" text-anchor="middle" font-size="12">few positions × full dim</text>
+  <text class="f-mut" x="180" y="231" text-anchor="middle" font-size="12.5" font-weight="600">= 24 trainable values</text>
 
   <!-- ===== RIGHT: long prompt, low dim (many short vectors) ===== -->
-  <text x="540" y="60" text-anchor="middle" font-size="14" font-weight="700" fill="#e08e45">Long prompt · low dim</text>
-  <g fill="#e08e4533" stroke="#e08e45">
+  <text class="f-acc" x="540" y="60" text-anchor="middle" font-size="14" font-weight="600">Long prompt · low dim</text>
+  <g class="f-acc2 s-acc">
     <rect x="430" y="119" width="12" height="12"/><rect x="430" y="134" width="12" height="12"/>
     <rect x="447" y="119" width="12" height="12"/><rect x="447" y="134" width="12" height="12"/>
     <rect x="464" y="119" width="12" height="12"/><rect x="464" y="134" width="12" height="12"/>
@@ -36,21 +51,21 @@
     <rect x="600" y="119" width="12" height="12"/><rect x="600" y="134" width="12" height="12"/>
     <rect x="617" y="119" width="12" height="12"/><rect x="617" y="134" width="12" height="12"/>
   </g>
-  <text x="540" y="212" text-anchor="middle" font-size="12" fill="#e08e45">many positions × low dim</text>
-  <text x="540" y="231" text-anchor="middle" font-size="12.5" font-weight="600" fill="#e08e45">= 24 trainable values</text>
+  <text class="f-acc" x="540" y="212" text-anchor="middle" font-size="12">many positions × low dim</text>
+  <text class="f-acc" x="540" y="231" text-anchor="middle" font-size="12.5" font-weight="600">= 24 trainable values</text>
 
   <!-- ===== performance comparison ===== -->
-  <text x="360" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="#9aa0a6">Task performance at this budget</text>
+  <text class="f-mut" x="360" y="266" text-anchor="middle" font-size="13" font-weight="600">Task performance at this budget</text>
 
   <!-- left bar (lower) -->
-  <rect x="280" y="338" width="62" height="40" rx="3" fill="#88888833" stroke="#888"/>
-  <text x="311" y="396" text-anchor="middle" font-size="11" fill="#9aa0a6">short · full-dim</text>
+  <rect class="f-soft2 s-line" x="280" y="338" width="62" height="40" rx="3"/>
+  <text class="f-mut" x="311" y="396" text-anchor="middle" font-size="11">short · full-dim</text>
 
   <!-- right bar (higher, better) -->
-  <rect x="378" y="292" width="62" height="86" rx="3" fill="#e08e4533" stroke="#e08e45"/>
-  <text x="409" y="396" text-anchor="middle" font-size="11" fill="#e08e45">long · low-dim</text>
-  <text x="409" y="284" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e08e45">▲ better</text>
+  <rect class="f-acc2 s-acc" x="378" y="292" width="62" height="86" rx="3"/>
+  <text class="f-acc" x="409" y="396" text-anchor="middle" font-size="11">long · low-dim</text>
+  <text class="f-acc" x="409" y="284" text-anchor="middle" font-size="11.5" font-weight="600">▲ better</text>
 
   <!-- baseline drawn last so the bars sit cleanly on it -->
-  <line x1="250" y1="378" x2="470" y2="378" stroke="#888" stroke-opacity="0.5"/>
+  <line class="s-line" x1="250" y1="378" x2="470" y2="378" stroke-opacity="0.5"/>
 </svg>
