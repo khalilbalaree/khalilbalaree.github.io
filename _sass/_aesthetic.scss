@@ -343,3 +343,1046 @@ body {
     transition: none;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Research focus: three cards, each with a small living diagram
+// ---------------------------------------------------------------------------
+
+.about-page .focus-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.about-page .focus-card {
+  position: relative;
+  padding: 1rem 1.1rem 1.1rem;
+  border: 1px solid var(--glass-edge);
+  border-radius: 16px;
+  background-color: var(--glass-card-bg);
+  overflow: hidden;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+
+  // A faint aurora wash in one corner
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -40% -40% auto auto;
+    width: 70%;
+    height: 90%;
+    background: radial-gradient(closest-side, var(--aurora-a), transparent);
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  &:nth-child(2)::before {
+    background: radial-gradient(closest-side, var(--aurora-b), transparent);
+  }
+
+  &:nth-child(3)::before {
+    background: radial-gradient(closest-side, var(--aurora-c), transparent);
+  }
+
+  &:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    border-color: rgba(var(--global-theme-color-rgb), 0.3);
+    box-shadow: 0 16px 36px -18px rgba(var(--global-theme-color-rgb), 0.45);
+  }
+
+  &:nth-child(2):hover {
+    transform: translateY(-3px) rotate(0.4deg);
+  }
+
+  p {
+    position: relative;
+    margin: 0;
+    color: var(--global-text-color-light);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+}
+
+.about-page .focus-label {
+  position: relative;
+  margin: 0.55rem 0 0.35rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.focus-glyph {
+  position: relative;
+  display: block;
+  width: 96px;
+  height: 64px;
+  color: var(--global-theme-color);
+  overflow: visible;
+}
+
+// Interpretability: a lens drifting over a field of activations
+.glyph-lens {
+  .dots circle {
+    fill: currentColor;
+    opacity: 0.25;
+    animation: dot-pulse 3.2s ease-in-out infinite;
+  }
+
+  @for $i from 1 through 15 {
+    .dots circle:nth-child(#{$i}) {
+      animation-delay: #{($i % 5) * 0.18 + floor(($i - 1) / 5) * 0.12}s;
+    }
+  }
+
+  .lens {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    animation: lens-glide 5.5s ease-in-out infinite;
+  }
+
+  .lens circle {
+    fill: rgba(var(--global-theme-color-rgb), 0.08);
+  }
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.75;
+  }
+}
+
+@keyframes lens-glide {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  33% {
+    transform: translate(28px, 0);
+  }
+  66% {
+    transform: translate(14px, 12px);
+  }
+}
+
+// Efficient context: a row of tokens folds into one
+.glyph-compress {
+  .tok {
+    fill: currentColor;
+    opacity: 0.35;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: tok-fold 3.6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+
+  .t2 {
+    animation-delay: 0.08s;
+  }
+  .t3 {
+    animation-delay: 0.16s;
+  }
+  .t4 {
+    animation-delay: 0.24s;
+  }
+
+  .arrow {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.5;
+  }
+
+  .one {
+    fill: currentColor;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: one-glow 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes tok-fold {
+  0%,
+  15% {
+    transform: none;
+    opacity: 0.35;
+  }
+  55%,
+  70% {
+    transform: translateX(30px) scale(0.3, 0.25);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 0.35;
+  }
+}
+
+@keyframes one-glow {
+  0%,
+  35% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+  60% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.85);
+    opacity: 0.55;
+  }
+}
+
+// Multi-agent: three agents passing messages round the loop
+.glyph-agents {
+  .link {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-dasharray: 3 4;
+    opacity: 0.4;
+  }
+
+  .agent {
+    fill: var(--global-bg-color);
+    stroke: currentColor;
+    stroke-width: 2.4;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: agent-ping 3s ease-in-out infinite;
+  }
+
+  .a2 {
+    animation-delay: 1s;
+  }
+  .a3 {
+    animation-delay: 2s;
+  }
+
+  .msg {
+    fill: currentColor;
+  }
+
+  .m1 {
+    animation: msg-1 3s ease-in-out infinite;
+  }
+  .m2 {
+    animation: msg-2 3s ease-in-out infinite;
+  }
+  .m3 {
+    animation: msg-3 3s ease-in-out infinite;
+  }
+}
+
+@keyframes agent-ping {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.3);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+
+// Each message travels one edge: bottom-left -> top -> bottom-right -> bottom-left
+@keyframes msg-1 {
+  0% {
+    transform: translate(0, 0);
+  }
+  33%,
+  100% {
+    transform: translate(26px, -32px);
+  }
+}
+
+@keyframes msg-2 {
+  0%,
+  33% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  34% {
+    opacity: 1;
+  }
+  66%,
+  100% {
+    transform: translate(26px, 32px);
+    opacity: 1;
+  }
+}
+
+@keyframes msg-3 {
+  0%,
+  66% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  67% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-52px, 0);
+    opacity: 1;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// UA, perched on the hobbies panel
+// ---------------------------------------------------------------------------
+
+.ua-cat {
+  // Coloured after the real UA: lilac-grey fur, amber eyes
+  --fur: #a19a9b;
+  --fur-dark: #878081;
+  --fur-light: #bdb6b6;
+  --ear-in: #b98f94;
+  --eye: #e2a12c;
+
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 1.1rem;
+  width: 104px;
+  height: 73px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: 50% 100%;
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 4px;
+    border-radius: 12px;
+  }
+
+  .ua-tail {
+    fill: none;
+    stroke: var(--fur-dark);
+    stroke-width: 9;
+    stroke-linecap: round;
+    transform-origin: 98px 80px;
+    animation: ua-tail 3.4s ease-in-out infinite;
+  }
+
+  .ua-ear {
+    fill: var(--fur);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+  }
+
+  .ua-ear-in {
+    fill: var(--ear-in);
+  }
+
+  .ua-head {
+    fill: var(--fur);
+  }
+
+  .ua-muzzle {
+    fill: var(--fur-light);
+  }
+
+  .ua-eye {
+    fill: var(--eye);
+  }
+
+  .ua-pupils ellipse {
+    fill: #1a1d22;
+  }
+
+  .ua-pupils {
+    transition: transform 0.12s linear;
+  }
+
+  .ua-lids rect {
+    fill: var(--fur);
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+    animation: ua-blink 5.2s infinite;
+  }
+
+  .ua-nose {
+    fill: #9c7279;
+  }
+
+  .ua-mouth,
+  .ua-whisker {
+    fill: none;
+    stroke: #4b525c;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .ua-whisker {
+    stroke: var(--fur-light);
+    opacity: 0.9;
+  }
+
+  .ua-paw {
+    fill: var(--fur-light);
+    stroke: var(--fur-dark);
+    stroke-width: 1;
+  }
+
+  &:hover .ua-ear {
+    animation: ua-ear 0.5s ease;
+  }
+
+  &.hop {
+    animation: ua-hop 0.6s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+  }
+
+  .ua-bubble {
+    position: absolute;
+    left: -2.5rem;
+    top: -0.75rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem 1rem 0.2rem 1rem;
+    background-color: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-family: $font-display;
+    font-size: 0.85rem;
+    font-style: italic;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+    pointer-events: none;
+  }
+
+  &.hop .ua-bubble {
+    animation: ua-say 1.6s ease forwards;
+  }
+}
+
+html[data-theme="dark"] .ua-cat {
+  --fur: #938c8d;
+  --fur-dark: #787172;
+  --fur-light: #aea7a7;
+}
+
+@keyframes ua-tail {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes ua-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+  }
+  95% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ua-ear {
+  30% {
+    transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes ua-hop {
+  0% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-16px) scale(1.04, 0.97);
+  }
+  70% {
+    transform: translateY(0) scale(1.05, 0.94);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes ua-say {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.9);
+  }
+  12%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+// Glass surfaces switch tint at once when the theme changes: fading the tint
+// under a backdrop blur makes the blur drop out (Safari) or wash out mid-fade
+html.transition .navbar,
+html.transition .navbar.fixed-top::before,
+html.transition .navbar .dropdown-menu {
+  transition: none !important;
+}
+
+// ---------------------------------------------------------------------------
+// Blog posts: drop cap and reading bar
+// ---------------------------------------------------------------------------
+
+article.post-content #markdown-content > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  color: var(--global-theme-color);
+  font-family: $font-display;
+  font-size: 3.6em;
+  font-weight: 500;
+  line-height: 0.82;
+}
+
+.read-bar {
+  position: fixed;
+  z-index: 1040;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(var(--global-theme-color-rgb), 1), #8b7cf6 60%, #4fc3f7);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+// ---------------------------------------------------------------------------
+// 404: lost in latent space
+// ---------------------------------------------------------------------------
+
+.lost-page {
+  text-align: center;
+
+  .manifold {
+    height: 300px;
+    margin-top: -1rem;
+  }
+
+  .lost-code {
+    margin: -0.5rem 0 0.25rem;
+    color: var(--global-theme-color);
+    font-family: $font-display;
+    font-size: 5.5rem;
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .lost-note {
+    max-width: 30rem;
+    margin: 0 auto 1.5rem;
+    color: var(--global-text-color-light);
+  }
+
+  .lost-home {
+    display: inline-block;
+    padding: 0.6rem 1.3rem;
+    border-radius: 50rem;
+    background-color: var(--global-theme-color);
+    color: var(--global-bg-color) !important;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// The secret: a full-sky aurora
+// ---------------------------------------------------------------------------
+
+html.aurora-storm body::before {
+  position: fixed;
+  height: 100vh;
+  filter: blur(4px) saturate(1.6);
+  animation-duration: 3s;
+  transition: height 1s ease;
+}
+
+html.aurora-storm {
+  --aurora-a: rgba(40, 220, 160, 0.42);
+  --aurora-b: rgba(150, 100, 255, 0.36);
+  --aurora-c: rgba(60, 190, 255, 0.32);
+}
+
+.aurora-toast {
+  position: fixed;
+  z-index: 1050;
+  left: 50%;
+  bottom: 1.5rem;
+  padding: 0.6rem 1.1rem;
+  border-radius: 50rem;
+  background-color: var(--global-text-color);
+  color: var(--global-bg-color);
+  font-family: $font-display;
+  font-style: italic;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+  pointer-events: none;
+
+  &.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+// Everything above holds still for visitors who ask for less motion
+@media (prefers-reduced-motion: reduce) {
+  .glyph-lens .dots circle,
+  .glyph-lens .lens,
+  .glyph-compress .tok,
+  .glyph-compress .one,
+  .glyph-agents .agent,
+  .glyph-agents .msg,
+  .ua-cat .ua-tail,
+  .ua-cat .ua-lids rect,
+  .ua-cat.hop,
+  .ua-cat:hover .ua-ear {
+    animation: none !important;
+  }
+
+  .ua-cat.hop .ua-bubble {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-page .focus-card:hover {
+    transform: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// UA out for a walk (created by assets/js/aurora.js)
+// ---------------------------------------------------------------------------
+
+.ua-cat.ua-gone {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    visibility 0s 0.15s;
+}
+
+.ua-walker {
+  --fur: #a19a9b;
+  --fur-dark: #878081;
+  --fur-light: #bdb6b6;
+  --eye: #e2a12c;
+
+  position: fixed;
+  z-index: 1020;
+  left: 0;
+  top: 0;
+  width: 88px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  -webkit-tap-highlight-color: transparent;
+
+  &.out {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 2px;
+    border-radius: 12px;
+  }
+
+  svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    transform-origin: 50% 100%;
+  }
+
+  &.facing-left svg {
+    transform: scaleX(-1);
+  }
+
+  .w-shadow {
+    fill: rgba(0, 0, 0, 0.12);
+  }
+
+  .w-tail {
+    fill: none;
+    stroke: var(--fur-dark);
+    stroke-width: 7;
+    stroke-linecap: round;
+    transform-origin: 22px 36px;
+    animation: w-tail 2.6s ease-in-out infinite;
+  }
+
+  .w-body,
+  .w-head,
+  .w-ear,
+  .w-leg.near {
+    fill: var(--fur);
+  }
+
+  .w-leg.far {
+    fill: var(--fur-dark);
+  }
+
+  .w-leg {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+  }
+
+  .w-muzzle {
+    fill: var(--fur-light);
+  }
+
+  .w-eye {
+    fill: var(--eye);
+  }
+
+  .w-pupil {
+    fill: #1a1d22;
+  }
+
+  .w-lid {
+    fill: var(--fur);
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    transform: scaleY(0);
+    animation: ua-blink 4.6s infinite;
+  }
+
+  .w-nose {
+    fill: #9c7279;
+  }
+
+  .w-whisker {
+    fill: none;
+    stroke: var(--fur-light);
+    stroke-width: 0.9;
+    stroke-linecap: round;
+  }
+
+  // Walking: diagonal legs swing together, the body bobs
+  &.walking {
+    .lb,
+    .rf {
+      animation: w-step 0.55s ease-in-out infinite;
+    }
+
+    .rb,
+    .lf {
+      animation: w-step 0.55s ease-in-out infinite reverse;
+    }
+
+    .w-body,
+    .w-head,
+    .w-ear,
+    .w-muzzle,
+    .w-eye,
+    .w-pupil,
+    .w-nose,
+    .w-whisker {
+      animation-name: w-bob;
+      animation-duration: 0.275s;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+      animation-direction: alternate;
+    }
+  }
+
+  // One drawing per pose; only the current one shows
+  .pose {
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+
+  .p-walk,
+  &.walking .p-walk,
+  &.sitting .p-sit,
+  &.sleeping .p-sleep {
+    opacity: 1;
+  }
+
+  &.sitting .p-walk,
+  &.sleeping .p-walk {
+    opacity: 0;
+  }
+
+  .s-tail {
+    fill: none;
+    stroke: var(--fur-dark);
+    stroke-width: 6.5;
+    stroke-linecap: round;
+    transform-origin: 24px 55px;
+    animation: s-tail 3.2s ease-in-out infinite;
+  }
+
+  .s-tail-sleep {
+    transform-origin: 18px 55px;
+    animation-duration: 6s;
+  }
+
+  .s-breathe {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: s-breathe 3.4s ease-in-out infinite;
+  }
+
+  .s-shut {
+    fill: none;
+    stroke: #4b525c;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+  }
+
+  &.sleeping {
+    .w-zzz {
+      opacity: 1;
+    }
+  }
+
+  .w-zzz {
+    position: absolute;
+    right: 10px;
+    top: 4px;
+    color: var(--global-text-color-light);
+    font-family: $font-display;
+    font-size: 0.8rem;
+    font-style: italic;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+
+    span {
+      display: inline-block;
+      animation: w-z 2.4s ease-in-out infinite;
+    }
+
+    span:nth-child(2) {
+      font-size: 1.15em;
+      animation-delay: 0.4s;
+    }
+  }
+
+  &.facing-left .w-zzz {
+    right: auto;
+    left: 10px;
+  }
+
+  .ua-bubble {
+    position: absolute;
+    left: 50%;
+    top: -1.9rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    background-color: var(--global-text-color);
+    color: var(--global-bg-color);
+    font-family: $font-display;
+    font-size: 0.85rem;
+    font-style: italic;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  &.hop svg {
+    animation: w-hop 0.55s cubic-bezier(0.3, 0.7, 0.4, 1.4);
+  }
+
+  &.hop .ua-bubble {
+    animation: w-say 1.6s ease forwards;
+  }
+
+  // Jumping down from the perch on the About page
+  &.dropping svg {
+    animation: w-drop 0.75s cubic-bezier(0.5, 0, 0.75, 0.4);
+  }
+}
+
+html[data-theme="dark"] .ua-walker {
+  --fur: #938c8d;
+  --fur-dark: #787172;
+  --fur-light: #aea7a7;
+
+  .w-shadow {
+    fill: rgba(0, 0, 0, 0.35);
+  }
+}
+
+@keyframes s-tail {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes s-breathe {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.05);
+  }
+}
+
+@keyframes w-step {
+  0% {
+    transform: rotate(22deg);
+  }
+  100% {
+    transform: rotate(-22deg);
+  }
+}
+
+@keyframes w-bob {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-1.6px);
+  }
+}
+
+@keyframes w-tail {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes w-z {
+  0% {
+    transform: translateY(4px);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+
+@keyframes w-hop {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: 0 -18px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes w-say {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes w-drop {
+  from {
+    translate: 0 var(--drop, -200px);
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .ua-walker {
+    width: 70px;
+    height: 46px;
+  }
+}
+
+@media print {
+  .ua-walker {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ua-walker {
+    .w-tail,
+    .s-tail,
+    .s-breathe,
+    .w-lid,
+    .w-zzz span {
+      animation: none !important;
+    }
+
+    &.said .ua-bubble {
+      opacity: 1;
+    }
+  }
+}

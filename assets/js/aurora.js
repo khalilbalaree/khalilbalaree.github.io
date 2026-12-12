@@ -50,6 +50,7 @@
   function setupManifold() {
     var wrap = document.querySelector(".manifold");
     if (!wrap) return;
+    var lost = wrap.getAttribute("data-mode") === "lost";
     var canvas = wrap.querySelector("canvas");
     var ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -138,6 +139,8 @@
     function draw(now) {
       var time = (now - start) / 1000;
       var m = reduce ? 1 : ease((time - 0.5) / 3.2); // 0 scattered -> 1 on the manifold
+      // On the 404 page the points keep trying to find their shape, and keep failing
+      if (lost) m = reduce ? 0.2 : 0.5 * Math.pow(Math.max(0, Math.sin(time * 0.55 - 0.6)), 3);
       var spin = reduce ? 0.6 : 0.6 + time * 0.16;
       var cosS = Math.cos(spin * 0.35),
         sinS = Math.sin(spin * 0.35);
@@ -246,9 +249,337 @@
     wake();
   }
 
+  // ---------------------------------------------------------------------------
+  // UA the cat: eyes follow the pointer, a poke makes him hop
+  // ---------------------------------------------------------------------------
+  function setupCat() {
+    var cat = document.querySelector(".ua-cat");
+    if (!cat) return;
+    var pupils = cat.querySelector(".ua-pupils");
+    var lines = ["mrrp!", "mew?", "prrr…", "snack?", "mrow."];
+    var n = 0;
+    if (!reduce) {
+      document.addEventListener(
+        "pointermove",
+        function (e) {
+          var r = cat.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width / 2);
+          var dy = e.clientY - (r.top + r.height * 0.55);
+          var d = Math.sqrt(dx * dx + dy * dy) || 1;
+          var k = Math.min(1, d / 260);
+          pupils.style.transform = "translate(" + ((dx / d) * 2.4 * k).toFixed(2) + "px," + ((dy / d) * 1.8 * k).toFixed(2) + "px)";
+        },
+        { passive: true }
+      );
+    }
+    cat.addEventListener("click", function () {
+      var bubble = cat.querySelector(".ua-bubble");
+      bubble.textContent = lines[n++ % lines.length];
+      cat.classList.remove("hop");
+      void cat.offsetWidth; // restart the animation
+      cat.classList.add("hop");
+    });
+    cat.addEventListener("animationend", function (e) {
+      if (e.animationName === "ua-hop") cat.classList.remove("hop");
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // UA out for a walk: wanders along the bottom of the screen on every page,
+  // stops to sit, sometimes naps, turns at the edges. A poke makes him hop.
+  // ---------------------------------------------------------------------------
+  function setupWalker() {
+    var el = document.createElement("button");
+    el.type = "button";
+    el.className = "ua-walker";
+    el.setAttribute("aria-label", "UA the cat, out for a walk. Give him a poke.");
+    el.innerHTML =
+      '<span class="ua-bubble" aria-hidden="true"></span>' +
+      '<svg viewBox="0 0 100 66" aria-hidden="true">' +
+      // Walking: side view, four legs
+      '<g class="pose p-walk">' +
+      '<ellipse class="w-shadow" cx="50" cy="63" rx="34" ry="3"/>' +
+      '<path class="w-tail" d="M22 36 C10 34 4 24 8 12"/>' +
+      '<rect class="w-leg far lb" x="27" y="42" width="8" height="20" rx="4"/>' +
+      '<rect class="w-leg far lf" x="63" y="42" width="8" height="20" rx="4"/>' +
+      '<ellipse class="w-body" cx="47" cy="40" rx="29" ry="15"/>' +
+      '<rect class="w-leg near rb" x="21" y="43" width="9" height="20" rx="4.5"/>' +
+      '<rect class="w-leg near rf" x="58" y="43" width="9" height="20" rx="4.5"/>' +
+      '<path class="w-ear" d="M65 19 L66.5 8 Q68 5 71 7.5 L77 14 Z"/>' +
+      '<path class="w-ear" d="M79 13 L84.5 6 Q87 4.5 87.8 7.5 L89.5 17 Z"/>' +
+      '<circle class="w-head" cx="78" cy="25" r="15.5"/>' +
+      '<ellipse class="w-muzzle" cx="85" cy="31" rx="9" ry="6.5"/>' +
+      '<circle class="w-eye" cx="84" cy="23" r="3.3"/>' +
+      '<ellipse class="w-pupil" cx="85" cy="23" rx="1.1" ry="2.5"/>' +
+      '<rect class="w-lid" x="80.5" y="19.5" width="7" height="7" rx="3.5"/>' +
+      '<path class="w-nose" d="M91.5 28 l2.6 0 l-1.3 1.8 Z"/>' +
+      '<path class="w-whisker" d="M88 31 l11 -1.5 M88 33 l10 1.5"/>' +
+      "</g>" +
+      // Sitting: haunches down, front legs straight, tail wrapped round the paws
+      '<g class="pose p-sit">' +
+      '<ellipse class="w-shadow" cx="50" cy="63" rx="26" ry="3"/>' +
+      '<ellipse class="w-body" cx="39" cy="49" rx="19" ry="13.5"/>' +
+      '<ellipse class="w-body" cx="54" cy="39" rx="13.5" ry="19" transform="rotate(-14 54 39)"/>' +
+      '<rect class="w-leg far" x="54" y="40" width="7" height="22" rx="3.5"/>' +
+      '<rect class="w-leg near" x="60.5" y="40" width="8" height="22" rx="4"/>' +
+      '<path class="s-tail" d="M24 55 C22 65 44 66 62 61.5"/>' +
+      '<path class="w-ear" d="M50 13 L51.5 2 Q53 -1 56 1.5 L62 8 Z"/>' +
+      '<path class="w-ear" d="M64 7 L69.5 0 Q72 -1.5 72.8 1.5 L74.5 11 Z"/>' +
+      '<circle class="w-head" cx="63" cy="19" r="15.5"/>' +
+      '<ellipse class="w-muzzle" cx="70" cy="25" rx="9" ry="6.5"/>' +
+      '<circle class="w-eye" cx="69" cy="17" r="3.3"/>' +
+      '<ellipse class="w-pupil" cx="70" cy="17" rx="1.1" ry="2.5"/>' +
+      '<rect class="w-lid" x="65.5" y="13.5" width="7" height="7" rx="3.5"/>' +
+      '<path class="w-nose" d="M76.5 22 l2.6 0 l-1.3 1.8 Z"/>' +
+      '<path class="w-whisker" d="M73 25 l11 -1.5 M73 27 l10 1.5"/>' +
+      "</g>" +
+      // Napping: curled low, head down on the paws, eyes shut, tail tucked round
+      '<g class="pose p-sleep">' +
+      '<ellipse class="w-shadow" cx="50" cy="63" rx="36" ry="3"/>' +
+      '<g class="s-breathe">' +
+      '<ellipse class="w-body" cx="47" cy="51" rx="31" ry="12"/>' +
+      '<ellipse class="w-body" cx="32" cy="48" rx="18" ry="13"/>' +
+      "</g>" +
+      '<path class="s-tail s-tail-sleep" d="M18 55 C18 66 56 66 70 61"/>' +
+      '<ellipse class="w-muzzle" cx="84" cy="59.5" rx="6.5" ry="3.2"/>' +
+      '<path class="w-ear" d="M60 42 L61.5 32.5 Q63 30 65.5 32 L70 37 Z"/>' +
+      '<path class="w-ear" d="M71.5 36 L76 30.5 Q78 29.5 78.8 32 L80.5 39.5 Z"/>' +
+      '<circle class="w-head" cx="72" cy="48" r="13"/>' +
+      '<ellipse class="w-muzzle" cx="78" cy="53" rx="8" ry="5.5"/>' +
+      '<path class="s-shut" d="M73 46.5 q2.8 2.2 5.6 0"/>' +
+      '<path class="w-nose" d="M84.2 51 l2.2 0 l-1.1 1.6 Z"/>' +
+      "</g>" +
+      "</svg>" +
+      '<span class="w-zzz" aria-hidden="true">z<span>z</span><span>z</span></span>';
+    document.body.appendChild(el);
+
+    var W = 88, // drawn size in px
+      H = 58;
+    var x, y, a, turn, dir, speed, state, until, last, raf;
+    var entering = true;
+    var lines = ["mrrp!", "mew?", "prrr…", "snack?", "mrow.", "hm?"];
+    var n = 0;
+
+    function rand(lo, hi) {
+      return lo + Math.random() * (hi - lo);
+    }
+    function size() {
+      var r = el.getBoundingClientRect();
+      if (r.width) {
+        W = r.width;
+        H = r.height;
+      }
+    }
+    function minY() {
+      return 72; // stay clear of the header pill
+    }
+    function maxX() {
+      return Math.max(0, window.innerWidth - W - 4);
+    }
+    function maxY() {
+      return Math.max(minY(), window.innerHeight - H - 4);
+    }
+    function setState(s, now) {
+      state = s;
+      el.classList.toggle("walking", s === "walk");
+      el.classList.toggle("sitting", s === "sit");
+      el.classList.toggle("sleeping", s === "sleep");
+      if (s === "walk") {
+        speed = rand(38, 72);
+        until = now + rand(2500, 7000);
+        if (!entering && Math.random() < 0.5) a = rand(0, Math.PI * 2); // new idea of where to go
+      } else if (s === "sit") {
+        until = now + rand(1800, 4500);
+      } else {
+        until = now + rand(8000, 14000);
+      }
+    }
+    function next(now) {
+      if (entering) {
+        until = now + 1000;
+        return;
+      }
+      var r = Math.random();
+      if (state === "walk") setState(r < 0.16 ? "sleep" : "sit", now);
+      else setState("walk", now);
+    }
+    function place() {
+      el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px)";
+      el.classList.toggle("facing-left", dir < 0);
+    }
+    function tick(now) {
+      raf = 0;
+      if (document.hidden) return;
+      var dt = Math.min(0.05, (now - (last || now)) / 1000);
+      last = now;
+      if (now > until) next(now);
+      if (state === "walk") {
+        // A smooth random walk: the turning rate itself wanders
+        turn += rand(-1, 1) * 4 * dt;
+        turn = Math.max(-1.1, Math.min(1.1, turn * 0.985));
+        if (!entering) a += turn * dt;
+        x += Math.cos(a) * speed * dt;
+        y += Math.sin(a) * speed * dt * 0.75;
+        if (entering) {
+          if (x >= 0 && x <= maxX()) entering = false;
+        } else {
+          if (x < 0) {
+            x = 0;
+            a = Math.PI - a;
+          } else if (x > maxX()) {
+            x = maxX();
+            a = Math.PI - a;
+          }
+        }
+        if (y < minY()) {
+          y = minY();
+          a = -a;
+        } else if (y > maxY()) {
+          y = maxY();
+          a = -a;
+        }
+        // Turn to face where he's going (with a little slack so he doesn't flicker)
+        var c = Math.cos(a);
+        if (c > 0.15) dir = 1;
+        else if (c < -0.15) dir = -1;
+        place();
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    size();
+    // Less motion: he just sits in the corner
+    if (reduce) {
+      entering = false;
+      dir = -1;
+      x = maxX() - 12;
+      y = maxY();
+      setState("sit", performance.now());
+      place();
+      el.classList.add("out");
+      el.addEventListener("click", function () {
+        var b = el.querySelector(".ua-bubble");
+        b.textContent = lines[n++ % lines.length];
+        el.classList.toggle("said");
+      });
+      return;
+    }
+
+    // He walks in from one side as the page opens
+    dir = Math.random() < 0.5 ? -1 : 1;
+    x = dir > 0 ? -W : window.innerWidth;
+    y = rand(0.35, 0.85) * (maxY() - minY()) + minY();
+    a = dir > 0 ? rand(-0.35, 0.35) : Math.PI + rand(-0.35, 0.35);
+    turn = 0;
+    setState("walk", performance.now());
+    place();
+    el.classList.add("out");
+    raf = requestAnimationFrame(tick);
+
+    el.addEventListener("click", function () {
+      var b = el.querySelector(".ua-bubble");
+      b.textContent = lines[n++ % lines.length];
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop");
+      // Interrupted (or woken): he looks at you, then carries on
+      if (!entering) {
+        setState("sit", performance.now());
+        until = performance.now() + 1400;
+      }
+    });
+    el.addEventListener("animationend", function (e) {
+      if (e.animationName === "w-hop") el.classList.remove("hop");
+    });
+
+    window.addEventListener("resize", function () {
+      size();
+      if (!entering) x = Math.min(x, maxX());
+      y = Math.min(Math.max(y, minY()), maxY());
+      place();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && !raf) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Reading progress on blog posts: a thin aurora line along the top edge
+  // ---------------------------------------------------------------------------
+  function setupReadingBar() {
+    var article = document.querySelector("article.post-content");
+    if (!article) return;
+    var bar = document.createElement("div");
+    bar.className = "read-bar";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var r = article.getBoundingClientRect();
+      var total = r.height - window.innerHeight * 0.6;
+      var p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+    window.addEventListener(
+      "scroll",
+      function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true }
+    );
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  // ---------------------------------------------------------------------------
+  // A secret: type "aurora" anywhere
+  // ---------------------------------------------------------------------------
+  function setupSecret() {
+    var word = "aurora",
+      typed = "";
+    var toast;
+    document.addEventListener("keydown", function (e) {
+      var tag = (e.target && e.target.tagName) || "";
+      if (/INPUT|TEXTAREA|SELECT/.test(tag) || e.target.isContentEditable) return;
+      if (!e.key || e.key.length !== 1) return;
+      typed = (typed + e.key.toLowerCase()).slice(-word.length);
+      if (typed !== word) return;
+      typed = "";
+      var root = document.documentElement;
+      root.classList.add("aurora-storm");
+      if (!toast) {
+        toast = document.createElement("div");
+        toast.className = "aurora-toast";
+        toast.setAttribute("role", "status");
+        document.body.appendChild(toast);
+      }
+      toast.textContent = "You found the northern lights.";
+      toast.classList.add("show");
+      clearTimeout(setupSecret.t);
+      setupSecret.t = setTimeout(function () {
+        root.classList.remove("aurora-storm");
+        toast.classList.remove("show");
+      }, 9000);
+    });
+    if (window.console && console.log) {
+      console.log('%cpsst: type "aurora" anywhere on the page.', "color:#0f6e6a;font:italic 13px Georgia,serif");
+    }
+  }
+
   function init() {
     setupReveals();
     setupManifold();
+    setupWalker();
+    setupCat();
+    setupReadingBar();
+    setupSecret();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
