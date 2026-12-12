@@ -1520,3 +1520,54 @@ html[data-theme="dark"] {
   margin-left: auto;
   margin-right: auto;
 }
+
+// ---------------------------------------------------------------------------
+// Carrying UA: grab to pick him up, he dangles and sways until dropped
+// ---------------------------------------------------------------------------
+
+.ua-walker {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+
+  &.held {
+    z-index: 1060;
+    cursor: grabbing;
+
+    svg {
+      transform-origin: 62% 8%;
+      animation: w-dangle 1.1s ease-in-out infinite;
+    }
+
+    .w-leg {
+      transform: rotate(0deg) scaleY(1.08);
+    }
+
+    .w-shadow {
+      opacity: 0;
+    }
+  }
+
+  // Landing after a drop: just the hop, no speech bubble
+  &.landing .ua-bubble {
+    animation: none !important;
+    opacity: 0;
+  }
+}
+
+@keyframes w-dangle {
+  0%,
+  100% {
+    rotate: -7deg;
+  }
+  50% {
+    rotate: 7deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ua-walker.held svg {
+    animation: none;
+  }
+}

@@ -395,6 +395,10 @@
       }
     }
     function next(now) {
+      if (held) {
+        until = now + 1000;
+        return;
+      }
       if (entering) {
         until = now + 1000;
         return;
@@ -476,7 +480,7 @@
             y: y,
             a: a,
             dir: dir,
-            state: state,
+            state: state === "held" ? "sit" : state,
             left: Math.max(0, until - performance.now()),
             entering: entering,
             at: Date.now(),
@@ -523,6 +527,11 @@
     raf = requestAnimationFrame(tick);
 
     el.addEventListener("click", function () {
+      if (justDropped) {
+        // The click that ends a drag isn't a poke
+        justDropped = false;
+        return;
+      }
       var b = el.querySelector(".ua-bubble");
       b.textContent = lines[n++ % lines.length];
       el.classList.remove("hop");
@@ -535,8 +544,63 @@
       }
     });
     el.addEventListener("animationend", function (e) {
-      if (e.animationName === "w-hop") el.classList.remove("hop");
+      if (e.animationName === "w-hop") el.classList.remove("hop", "landing");
     });
+
+    // Pick him up and carry him somewhere else
+    var held = false,
+      justDropped = false,
+      press = null;
+    el.addEventListener("pointerdown", function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      press = { id: e.pointerId, sx: e.clientX, sy: e.clientY, ox: e.clientX - x, oy: e.clientY - y, lx: e.clientX };
+    });
+    el.addEventListener("pointermove", function (e) {
+      if (!press || e.pointerId !== press.id) return;
+      if (!held) {
+        var dx = e.clientX - press.sx,
+          dy = e.clientY - press.sy;
+        if (dx * dx + dy * dy < 36) return; // a tap, not a drag (yet)
+        held = true;
+        entering = false;
+        try {
+          el.setPointerCapture(e.pointerId);
+        } catch (err) {}
+        state = "held";
+        el.classList.remove("walking", "sitting", "sleeping", "hop");
+        el.classList.add("held");
+      }
+      // Face the way he's being carried
+      if (e.clientX - press.lx > 2) dir = 1;
+      else if (e.clientX - press.lx < -2) dir = -1;
+      press.lx = e.clientX;
+      x = Math.min(Math.max(e.clientX - press.ox, 0), maxX());
+      y = Math.min(Math.max(e.clientY - press.oy, 0), maxY());
+      place();
+      e.preventDefault();
+    });
+    function drop(e) {
+      if (!press || (e && e.pointerId !== press.id)) return;
+      press = null;
+      if (!held) return;
+      held = false;
+      justDropped = true;
+      setTimeout(function () {
+        justDropped = false;
+      }, 0);
+      el.classList.remove("held");
+      y = Math.min(Math.max(y, minY()), maxY());
+      place();
+      // A little landing hop, then a moment to collect himself
+      el.classList.remove("hop");
+      void el.offsetWidth;
+      el.classList.add("hop", "landing");
+      setState("sit", performance.now());
+      until = performance.now() + 1800;
+      a = rand(0, Math.PI * 2);
+    }
+    el.addEventListener("pointerup", drop);
+    el.addEventListener("pointercancel", drop);
 
     window.addEventListener("resize", function () {
       size();
