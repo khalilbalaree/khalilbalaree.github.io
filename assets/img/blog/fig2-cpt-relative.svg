@@ -1,63 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="The source prompt is described by its similarities to shared anchor words, producing a model-agnostic relative representation of the task; a matching prompt is then searched for in the target model.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" role="img" aria-label="The source prompt is described by its similarities to shared anchor words, producing a model-agnostic relative representation of the task; a matching prompt is then searched for in the target model.">
+  <style>
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.f-title{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.f-acc{fill:#0f6e6a}.f-mut{fill:#646b78}.f-line{fill:#a3a7ad}.f-none{fill:none}
+.f-soft{fill:rgba(22,26,34,.05)}.f-soft2{fill:rgba(22,26,34,.08)}
+.f-acc0{fill:rgba(15,110,106,.07)}.f-acc1{fill:rgba(15,110,106,.12)}.f-acc2{fill:rgba(15,110,106,.18)}
+.f-bad{fill:#d64550}.s-acc{stroke:#0f6e6a}.s-line{stroke:#a3a7ad}.s-bad{stroke:#d64550}
+@media (prefers-color-scheme:dark){
+svg{background:#0a0e17}
+.f-acc{fill:#6ee7c8}.f-mut{fill:#9aa3ad}.f-line{fill:#5b6370}
+.f-soft{fill:rgba(232,234,230,.05)}.f-soft2{fill:rgba(232,234,230,.08)}
+.f-acc0{fill:rgba(110,231,200,.07)}.f-acc1{fill:rgba(110,231,200,.12)}.f-acc2{fill:rgba(110,231,200,.18)}
+.f-bad{fill:#ff7b82}.s-acc{stroke:#6ee7c8}.s-line{stroke:#5b6370}.s-bad{stroke:#ff7b82}
+}
+  </style>
   <defs>
-    <marker id="ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#888"/>
+    <marker id="fig2-cpt-relative-ra" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="f-line" d="M0 0 L10 5 L0 10 z"/>
     </marker>
   </defs>
 
-  <text x="360" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="#9aa0a6">Describe the prompt by what it's <tspan fill="#e08e45">near</tspan>, not where it sits</text>
+  <text class="f-mut f-title" x="360" y="26" text-anchor="middle" font-size="18" font-weight="500">Describe the prompt by what it's <tspan class="f-acc">near</tspan>, not where it sits</text>
 
   <!-- ===== 1. source prompt in Model A ===== -->
-  <rect x="28" y="92" width="120" height="150" rx="10" fill="none" stroke="#888" stroke-opacity="0.5"/>
-  <text x="88" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#9aa0a6">Model A</text>
-  <path d="M88 150 l5.4 11 12.1 1.8 -8.7 8.5 2 12 -10.8 -5.7 -10.8 5.7 2 -12 -8.7 -8.5 12.1 -1.8 z" fill="#e08e45" stroke="#e08e45"/>
-  <text x="88" y="210" text-anchor="middle" font-size="11" fill="#e08e45">source prompt ★</text>
-  <text x="88" y="228" text-anchor="middle" font-size="10.5" fill="#9aa0a6">(already tuned)</text>
+  <rect class="f-none s-line" x="28" y="92" width="120" height="150" rx="10" stroke-opacity="0.5"/>
+  <text class="f-mut" x="88" y="112" text-anchor="middle" font-size="13" font-weight="600">Model A</text>
+  <path class="f-acc s-acc" d="M88 150 l5.4 11 12.1 1.8 -8.7 8.5 2 12 -10.8 -5.7 -10.8 5.7 2 -12 -8.7 -8.5 12.1 -1.8 z"/>
+  <text class="f-acc" x="88" y="210" text-anchor="middle" font-size="11">source prompt ★</text>
+  <text class="f-mut" x="88" y="228" text-anchor="middle" font-size="10.5">(already tuned)</text>
 
   <!-- arrow to anchors -->
-  <line x1="150" y1="167" x2="196" y2="167" stroke="#888" stroke-width="2" marker-end="url(#ra)"/>
+  <line class="s-line" x1="150" y1="167" x2="196" y2="167" stroke-width="2" marker-end="url(#fig2-cpt-relative-ra)"/>
 
   <!-- ===== 2. shared anchor words ===== -->
-  <text x="258" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#9aa0a6">shared anchor words</text>
-  <g font-size="11.5" fill="#9aa0a6">
-    <rect x="208" y="92" width="100" height="26" rx="13" fill="none" stroke="#888"/><text x="258" y="109" text-anchor="middle">"river"</text>
-    <rect x="208" y="126" width="100" height="26" rx="13" fill="none" stroke="#888"/><text x="258" y="143" text-anchor="middle">"happy"</text>
-    <rect x="208" y="160" width="100" height="26" rx="13" fill="none" stroke="#888"/><text x="258" y="177" text-anchor="middle">"run"</text>
-    <rect x="208" y="194" width="100" height="26" rx="13" fill="none" stroke="#888"/><text x="258" y="211" text-anchor="middle">"law"</text>
+  <text class="f-mut" x="258" y="78" text-anchor="middle" font-size="12" font-weight="600">shared anchor words</text>
+  <g class="f-mut" font-size="11.5">
+    <rect class="s-line f-soft" x="208" y="92" width="100" height="26" rx="13"/><text x="258" y="109" text-anchor="middle">"river"</text>
+    <rect class="s-line f-soft" x="208" y="126" width="100" height="26" rx="13"/><text x="258" y="143" text-anchor="middle">"happy"</text>
+    <rect class="s-line f-soft" x="208" y="160" width="100" height="26" rx="13"/><text x="258" y="177" text-anchor="middle">"run"</text>
+    <rect class="s-line f-soft" x="208" y="194" width="100" height="26" rx="13"/><text x="258" y="211" text-anchor="middle">"law"</text>
   </g>
-  <text x="258" y="240" text-anchor="middle" font-size="10.5" fill="#9aa0a6">words both models know</text>
+  <text class="f-mut" x="258" y="240" text-anchor="middle" font-size="10.5">words both models know</text>
 
   <!-- arrow to relative rep -->
-  <line x1="312" y1="156" x2="358" y2="156" stroke="#888" stroke-width="2" marker-end="url(#ra)"/>
-  <text x="335" y="145" text-anchor="middle" font-size="10.5" fill="#9aa0a6">similarity</text>
+  <line class="s-line" x1="312" y1="156" x2="358" y2="156" stroke-width="2" marker-end="url(#fig2-cpt-relative-ra)"/>
+  <text class="f-mut" x="335" y="145" text-anchor="middle" font-size="10.5">similarity</text>
 
   <!-- ===== 3. relative representation ===== -->
-  <rect x="362" y="100" width="118" height="112" rx="10" fill="#e08e4515" stroke="#e08e45" stroke-width="2"/>
-  <text x="421" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e08e45">relative</text>
-  <text x="421" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e08e45">representation</text>
+  <rect class="f-acc0 s-acc" x="362" y="100" width="118" height="112" rx="10" stroke-width="2"/>
+  <text class="f-acc" x="421" y="120" text-anchor="middle" font-size="12.5" font-weight="600">relative</text>
+  <text class="f-acc" x="421" y="135" text-anchor="middle" font-size="12.5" font-weight="600">representation</text>
   <!-- fingerprint bars -->
-  <g fill="#e08e45">
+  <g class="f-acc">
     <rect x="384" y="150" width="12" height="40"/>
     <rect x="402" y="160" width="12" height="30"/>
     <rect x="420" y="146" width="12" height="44"/>
     <rect x="438" y="168" width="12" height="22"/>
     <rect x="456" y="156" width="12" height="34"/>
   </g>
-  <text x="421" y="230" text-anchor="middle" font-size="10.5" font-weight="600" fill="#e08e45">model-agnostic</text>
-  <text x="421" y="246" text-anchor="middle" font-size="10.5" fill="#9aa0a6">"task semantics"</text>
+  <text class="f-acc" x="421" y="230" text-anchor="middle" font-size="10.5" font-weight="600">model-agnostic</text>
+  <text class="f-mut" x="421" y="246" text-anchor="middle" font-size="10.5">"task semantics"</text>
 
   <!-- arrow to Model B -->
-  <line x1="484" y1="156" x2="540" y2="156" stroke="#888" stroke-width="2" marker-end="url(#ra)"/>
-  <text x="512" y="145" text-anchor="middle" font-size="10.5" fill="#9aa0a6">search</text>
+  <line class="s-line" x1="484" y1="156" x2="540" y2="156" stroke-width="2" marker-end="url(#fig2-cpt-relative-ra)"/>
+  <text class="f-mut" x="512" y="145" text-anchor="middle" font-size="10.5">search</text>
 
   <!-- ===== 4. target prompt in Model B ===== -->
-  <rect x="544" y="92" width="120" height="150" rx="10" fill="none" stroke="#888" stroke-opacity="0.5"/>
-  <text x="604" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#9aa0a6">Model B</text>
-  <path d="M604 150 l5.4 11 12.1 1.8 -8.7 8.5 2 12 -10.8 -5.7 -10.8 5.7 2 -12 -8.7 -8.5 12.1 -1.8 z" fill="#e08e45" stroke="#e08e45"/>
-  <text x="604" y="210" text-anchor="middle" font-size="11" fill="#e08e45">matching prompt ★</text>
-  <text x="604" y="228" text-anchor="middle" font-size="10.5" fill="#9aa0a6">(no tuning needed)</text>
+  <rect class="f-none s-line" x="544" y="92" width="120" height="150" rx="10" stroke-opacity="0.5"/>
+  <text class="f-mut" x="604" y="112" text-anchor="middle" font-size="13" font-weight="600">Model B</text>
+  <path class="f-acc s-acc" d="M604 150 l5.4 11 12.1 1.8 -8.7 8.5 2 12 -10.8 -5.7 -10.8 5.7 2 -12 -8.7 -8.5 12.1 -1.8 z"/>
+  <text class="f-acc" x="604" y="210" text-anchor="middle" font-size="11">matching prompt ★</text>
+  <text class="f-mut" x="604" y="228" text-anchor="middle" font-size="10.5">(no tuning needed)</text>
 
   <!-- footnote -->
-  <text x="360" y="292" text-anchor="middle" font-size="12.5" fill="#9aa0a6">Same relations to the same words ⇒ the task carries across models —</text>
-  <text x="360" y="311" text-anchor="middle" font-size="12.5" fill="#9aa0a6">and blending several source models transfers even better.</text>
+  <text class="f-mut" x="360" y="292" text-anchor="middle" font-size="12.5">Same relations to the same words ⇒ the task carries across models —</text>
+  <text class="f-mut" x="360" y="311" text-anchor="middle" font-size="12.5">and blending several source models transfers even better.</text>
 </svg>

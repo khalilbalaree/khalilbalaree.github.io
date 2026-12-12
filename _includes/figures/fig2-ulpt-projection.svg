@@ -1,0 +1,45 @@
+<svg class="fig-svg" viewBox="0 0 720 230" role="img" aria-label="A tiny trainable low-dimensional vector z is up-projected by a frozen random matrix R into a full-width prompt embedding, which is fed to a frozen language model. Only z and a small shared shift and scale are learned.">
+  <defs>
+    <marker id="fig2-ulpt-projection-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="f-line" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- z: trainable low-dim vector -->
+  <rect class="f-acc1 s-acc" x="36" y="86" width="46" height="46" rx="9" stroke-width="2.5"/>
+  <text class="f-acc f-title" x="59" y="108" text-anchor="middle" font-size="19" font-weight="500">z</text>
+  <text class="f-acc" x="59" y="124" text-anchor="middle" font-size="9">2D</text>
+  <text class="f-acc" x="59" y="158" text-anchor="middle" font-size="11" font-weight="600">trainable</text>
+  <text class="f-acc" x="59" y="173" text-anchor="middle" font-size="11">low-dim vector</text>
+
+  <!-- arrow z -> R -->
+  <line class="s-line" x1="84" y1="109" x2="142" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
+  <text class="f-mut" x="112" y="102" text-anchor="middle" font-size="12">×</text>
+
+  <!-- R: frozen random matrix -->
+  <rect class="s-line f-soft" x="144" y="80" width="92" height="58" rx="10" stroke-width="2"/>
+  <text class="f-mut f-title" x="190" y="104" text-anchor="middle" font-size="18" font-weight="500">R</text>
+  <text class="f-mut" x="190" y="122" text-anchor="middle" font-size="9.5">❄ frozen random</text>
+  <text class="f-mut" x="190" y="170" text-anchor="middle" font-size="11">fixed up-projection</text>
+
+  <!-- arrow R -> p -->
+  <line class="s-line" x1="238" y1="109" x2="296" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
+
+  <!-- p: full-width prompt embedding -->
+  <rect class="f-soft s-line" x="298" y="92" width="150" height="34" rx="7"/>
+  <text class="f-mut" x="373" y="108" text-anchor="middle" font-size="13" font-weight="600">prompt embedding</text>
+  <text class="f-mut" x="373" y="121" text-anchor="middle" font-size="9.5">full width (d-dim)</text>
+  <text class="f-mut" x="373" y="170" text-anchor="middle" font-size="11">what the model expects</text>
+
+  <!-- arrow p -> LLM -->
+  <line class="s-line" x1="450" y1="109" x2="508" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
+  <text class="f-mut" x="479" y="100" text-anchor="middle" font-size="9.5">prepend</text>
+
+  <!-- frozen LLM -->
+  <rect class="s-acc f-acc0" x="510" y="80" width="104" height="58" rx="11" stroke-width="2.5"/>
+  <text class="f-acc f-title" x="562" y="106" text-anchor="middle" font-size="18" font-weight="500">LLM</text>
+  <text class="f-acc" x="562" y="124" text-anchor="middle" font-size="10">❄ frozen</text>
+
+  <!-- footnote -->
+  <text class="f-mut" x="325" y="212" text-anchor="middle" font-size="12.5" font-weight="600">Only <tspan class="f-acc">z</tspan> (+ a shared shift &amp; scale) is learned — the random matrix and model stay frozen.</text>
+</svg>

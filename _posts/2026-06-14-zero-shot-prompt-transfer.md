@@ -34,10 +34,10 @@ different map and you land somewhere meaningless. How meaningless? Take a prompt
 BERT-base and drop it straight into RoBERTa-base — same 768-dimensional width, so the
 copy is at least *possible* — and accuracy falls to about **0.1%**.
 
-<div class="text-center">
-  <a class="fig-link" href="{{ '/assets/img/blog/fig1-cpt-problem.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure"><img src="{{ '/assets/img/blog/fig1-cpt-problem.svg' | relative_url }}" alt="A soft prompt tuned in Model A's embedding space lands on a meaningless location when its vectors are copied directly into Model B's differently-shaped space." style="max-width:100%; height:auto;"></a>
-  <p class="post-description">The same coordinates mean different things on different maps, so a direct copy fails.</p>
-</div>
+<figure class="blog-fig">
+  <a class="fig-link" href="{{ '/assets/img/blog/fig1-cpt-problem.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">{% include figures/fig1-cpt-problem.svg %}</a>
+  <figcaption>The same coordinates mean different things on different maps, so a direct copy fails.</figcaption>
+</figure>
 
 ## The idea: describe a prompt by what it's near
 
@@ -63,10 +63,10 @@ vectors at the wrong scale for the target. A simple rescale to the mean and spre
 target's word embeddings fixes that. It barely matters when source and target are the
 same model, but it matters a lot when they differ.
 
-<div class="text-center">
-  <a class="fig-link" href="{{ '/assets/img/blog/fig2-cpt-relative.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure"><img src="{{ '/assets/img/blog/fig2-cpt-relative.svg' | relative_url }}" alt="The source prompt is encoded as similarities to shared anchor words, giving a model-agnostic relative representation, and a matching prompt is searched for in the target model." style="max-width:100%; height:auto;"></a>
-  <p class="post-description">Encode the prompt as relations to shared words, then find the prompt in the new model with the same relations.</p>
-</div>
+<figure class="blog-fig">
+  <a class="fig-link" href="{{ '/assets/img/blog/fig2-cpt-relative.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">{% include figures/fig2-cpt-relative.svg %}</a>
+  <figcaption>Encode the prompt as relations to shared words, then find the prompt in the new model with the same relations.</figcaption>
+</figure>
 
 ## How well does it work?
 

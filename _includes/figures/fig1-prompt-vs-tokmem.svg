@@ -1,0 +1,60 @@
+<svg class="fig-svg" viewBox="0 0 720 260" role="img" aria-label="Prompt-based control re-feeds a long prompt every query, while TokMem feeds a single memory token.">
+  <defs>
+    <marker id="fig1-prompt-vs-tokmem-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="f-line" d="M0 0 L10 5 L0 10 z"/>
+    </marker>
+  </defs>
+
+  <!-- titles -->
+  <text class="f-mut f-title" x="180" y="28" text-anchor="middle" font-size="18" font-weight="500">Prompt-based control</text>
+  <text class="f-acc f-title" x="540" y="28" text-anchor="middle" font-size="18" font-weight="500">TokMem</text>
+
+  <!-- divider -->
+  <line class="s-line" x1="360" y1="48" x2="360" y2="240" stroke-opacity="0.3" stroke-dasharray="4 5"/>
+
+  <!-- ===== LEFT: prompt-based ===== -->
+  <!-- stacked long prompts, re-fed every query -->
+  <g>
+    <rect class="f-none s-line" x="40" y="70" width="150" height="92" rx="8" stroke-opacity="0.35"/>
+    <rect class="f-none s-line" x="32" y="62" width="150" height="92" rx="8" stroke-opacity="0.55"/>
+    <rect class="f-soft s-line" x="24" y="54" width="150" height="92" rx="8"/>
+    <!-- prompt text lines -->
+    <line class="s-line" x1="40" y1="74" x2="158" y2="74" stroke-width="5" stroke-linecap="round"/>
+    <line class="s-line" x1="40" y1="88" x2="158" y2="88" stroke-width="5" stroke-linecap="round"/>
+    <line class="s-line" x1="40" y1="102" x2="158" y2="102" stroke-width="5" stroke-linecap="round"/>
+    <line class="s-line" x1="40" y1="116" x2="132" y2="116" stroke-width="5" stroke-linecap="round"/>
+    <text class="f-mut" x="99" y="138" text-anchor="middle" font-size="11">long prompt</text>
+  </g>
+  <text class="f-mut" x="99" y="172" text-anchor="middle" font-size="11">re-sent every query</text>
+
+  <!-- arrow to LLM -->
+  <line class="s-line" x1="182" y1="100" x2="240" y2="100" stroke-width="2" marker-end="url(#fig1-prompt-vs-tokmem-arrow)"/>
+
+  <!-- LLM box (left) -->
+  <rect class="s-line f-soft" x="242" y="72" width="96" height="56" rx="10" stroke-width="2"/>
+  <text class="f-mut" x="290" y="97" text-anchor="middle" font-size="14" font-weight="600">LLM</text>
+  <text class="f-mut" x="290" y="114" text-anchor="middle" font-size="9.5">re-reads it all</text>
+
+  <!-- cost note -->
+  <text class="f-mut" x="180" y="212" text-anchor="middle" font-size="12.5">cost grows with prompt length</text>
+  <text class="f-mut" x="180" y="230" text-anchor="middle" font-size="12.5">every single time</text>
+
+  <!-- ===== RIGHT: TokMem ===== -->
+  <!-- single memory token -->
+  <circle class="f-acc2 s-acc" cx="430" cy="100" r="26" stroke-width="2"/>
+  <text class="f-acc" x="430" y="105" text-anchor="middle" font-size="14" font-weight="600">tok</text>
+  <text class="f-acc" x="430" y="148" text-anchor="middle" font-size="11">one memory token</text>
+  <text class="f-acc" x="430" y="165" text-anchor="middle" font-size="11">per procedure</text>
+
+  <!-- arrow to frozen LLM -->
+  <line class="s-line" x1="460" y1="100" x2="514" y2="100" stroke-width="2" marker-end="url(#fig1-prompt-vs-tokmem-arrow)"/>
+
+  <!-- frozen LLM box (right) -->
+  <rect class="s-acc f-acc0" x="516" y="72" width="96" height="56" rx="10" stroke-width="2"/>
+  <text class="f-acc" x="564" y="97" text-anchor="middle" font-size="14" font-weight="600">LLM</text>
+  <text class="f-acc" x="564" y="114" text-anchor="middle" font-size="9.5">❄ frozen</text>
+
+  <!-- cost note -->
+  <text class="f-acc" x="540" y="212" text-anchor="middle" font-size="12.5">constant-size overhead</text>
+  <text class="f-acc" x="540" y="230" text-anchor="middle" font-size="12.5">no matter the procedure</text>
+</svg>

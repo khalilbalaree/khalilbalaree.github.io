@@ -1,54 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Vanilla prompt tuning learns full-width prompt vectors; ULPT learns tiny low-dimensional vectors and expands them with a frozen random matrix, cutting trainable parameters by about 98 percent.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Vanilla prompt tuning learns full-width prompt vectors; ULPT learns tiny low-dimensional vectors and expands them with a frozen random matrix, cutting trainable parameters by about 98 percent.">
+  <style>
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.f-title{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.f-acc{fill:#0f6e6a}.f-mut{fill:#646b78}.f-line{fill:#a3a7ad}.f-none{fill:none}
+.f-soft{fill:rgba(22,26,34,.05)}.f-soft2{fill:rgba(22,26,34,.08)}
+.f-acc0{fill:rgba(15,110,106,.07)}.f-acc1{fill:rgba(15,110,106,.12)}.f-acc2{fill:rgba(15,110,106,.18)}
+.f-bad{fill:#d64550}.s-acc{stroke:#0f6e6a}.s-line{stroke:#a3a7ad}.s-bad{stroke:#d64550}
+@media (prefers-color-scheme:dark){
+svg{background:#0a0e17}
+.f-acc{fill:#6ee7c8}.f-mut{fill:#9aa3ad}.f-line{fill:#5b6370}
+.f-soft{fill:rgba(232,234,230,.05)}.f-soft2{fill:rgba(232,234,230,.08)}
+.f-acc0{fill:rgba(110,231,200,.07)}.f-acc1{fill:rgba(110,231,200,.12)}.f-acc2{fill:rgba(110,231,200,.18)}
+.f-bad{fill:#ff7b82}.s-acc{stroke:#6ee7c8}.s-line{stroke:#5b6370}.s-bad{stroke:#ff7b82}
+}
+  </style>
   <defs>
-    <marker id="ua" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#888"/>
+    <marker id="fig1-ulpt-params-ua" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="f-line" d="M0 0 L10 5 L0 10 z"/>
     </marker>
   </defs>
 
   <!-- titles -->
-  <text x="180" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#9aa0a6">Vanilla prompt tuning</text>
-  <text x="540" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#e08e45">ULPT</text>
+  <text class="f-mut f-title" x="180" y="30" text-anchor="middle" font-size="18" font-weight="500">Vanilla prompt tuning</text>
+  <text class="f-acc f-title" x="540" y="30" text-anchor="middle" font-size="18" font-weight="500">ULPT</text>
 
   <!-- divider -->
-  <line x1="360" y1="52" x2="360" y2="276" stroke="#888" stroke-opacity="0.3" stroke-dasharray="4 5"/>
+  <line class="s-line" x1="360" y1="52" x2="360" y2="276" stroke-opacity="0.3" stroke-dasharray="4 5"/>
 
   <!-- ===== LEFT: vanilla — full-width trainable vectors ===== -->
-  <g fill="#88888833" stroke="#888">
+  <g class="f-soft2 s-line">
     <rect x="40" y="76" width="280" height="20" rx="4"/>
     <rect x="40" y="104" width="280" height="20" rx="4"/>
     <rect x="40" y="132" width="280" height="20" rx="4"/>
   </g>
-  <text x="180" y="182" text-anchor="middle" font-size="12" fill="#9aa0a6">each prompt vector spans the</text>
-  <text x="180" y="200" text-anchor="middle" font-size="12" fill="#9aa0a6">model's full width (d ≈ thousands)</text>
-  <text x="180" y="238" text-anchor="middle" font-size="13.5" font-weight="600" fill="#9aa0a6">trainable params = N × d</text>
-  <text x="180" y="264" text-anchor="middle" font-size="12" fill="#9aa0a6">all of it is learned</text>
+  <text class="f-mut" x="180" y="182" text-anchor="middle" font-size="12">each prompt vector spans the</text>
+  <text class="f-mut" x="180" y="200" text-anchor="middle" font-size="12">model's full width (d ≈ thousands)</text>
+  <text class="f-mut" x="180" y="238" text-anchor="middle" font-size="13.5" font-weight="600">trainable params = N × d</text>
+  <text class="f-mut" x="180" y="264" text-anchor="middle" font-size="12">all of it is learned</text>
 
   <!-- ===== RIGHT: ULPT — tiny trainable vectors + frozen up-projection ===== -->
   <!-- tiny r-dim trainable vectors -->
-  <g fill="#e08e4533" stroke="#e08e45">
+  <g class="f-acc2 s-acc">
     <rect x="404" y="76" width="22" height="20" rx="4"/>
     <rect x="404" y="104" width="22" height="20" rx="4"/>
     <rect x="404" y="132" width="22" height="20" rx="4"/>
   </g>
-  <text x="415" y="182" text-anchor="middle" font-size="12" fill="#e08e45">train tiny</text>
-  <text x="415" y="200" text-anchor="middle" font-size="12" fill="#e08e45">r ≈ 2 dims</text>
+  <text class="f-acc" x="415" y="182" text-anchor="middle" font-size="12">train tiny</text>
+  <text class="f-acc" x="415" y="200" text-anchor="middle" font-size="12">r ≈ 2 dims</text>
 
   <!-- frozen random matrix box -->
-  <line x1="430" y1="114" x2="466" y2="114" stroke="#888" stroke-width="2" marker-end="url(#ua)"/>
-  <rect x="468" y="92" width="56" height="44" rx="8" fill="none" stroke="#888" stroke-width="2"/>
-  <text x="496" y="112" text-anchor="middle" font-size="15" font-weight="700" fill="#9aa0a6">R</text>
-  <text x="496" y="127" text-anchor="middle" font-size="9" fill="#9aa0a6">❄ frozen</text>
+  <line class="s-line" x1="430" y1="114" x2="466" y2="114" stroke-width="2" marker-end="url(#fig1-ulpt-params-ua)"/>
+  <rect class="s-line f-soft" x="468" y="92" width="56" height="44" rx="8" stroke-width="2"/>
+  <text class="f-mut" x="496" y="112" text-anchor="middle" font-size="15" font-weight="600">R</text>
+  <text class="f-mut" x="496" y="127" text-anchor="middle" font-size="9">❄ frozen</text>
 
   <!-- expanded full-width vectors (faded, not trained) -->
-  <line x1="526" y1="114" x2="556" y2="114" stroke="#888" stroke-width="2" marker-end="url(#ua)"/>
-  <g fill="#88888822" stroke="#888" stroke-opacity="0.5" stroke-dasharray="3 3">
+  <line class="s-line" x1="526" y1="114" x2="556" y2="114" stroke-width="2" marker-end="url(#fig1-ulpt-params-ua)"/>
+  <g class="f-soft s-line" stroke-opacity="0.5" stroke-dasharray="3 3">
     <rect x="558" y="88" width="124" height="16" rx="4"/>
     <rect x="558" y="108" width="124" height="16" rx="4"/>
     <rect x="558" y="128" width="124" height="16" rx="4"/>
   </g>
-  <text x="620" y="182" text-anchor="middle" font-size="12" fill="#9aa0a6">expanded to full width</text>
-  <text x="620" y="200" text-anchor="middle" font-size="12" fill="#9aa0a6">— for free, never trained</text>
+  <text class="f-mut" x="620" y="182" text-anchor="middle" font-size="12">expanded to full width</text>
+  <text class="f-mut" x="620" y="200" text-anchor="middle" font-size="12">— for free, never trained</text>
 
-  <text x="540" y="238" text-anchor="middle" font-size="13.5" font-weight="600" fill="#e08e45">trainable params = N × r + 2d</text>
-  <text x="540" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#e08e45">≈ 98% fewer to train</text>
+  <text class="f-acc" x="540" y="238" text-anchor="middle" font-size="13.5" font-weight="600">trainable params = N × r + 2d</text>
+  <text class="f-acc" x="540" y="264" text-anchor="middle" font-size="13" font-weight="600">≈ 98% fewer to train</text>
 </svg>

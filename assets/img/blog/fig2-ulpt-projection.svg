@@ -1,45 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="A tiny trainable low-dimensional vector z is up-projected by a frozen random matrix R into a full-width prompt embedding, which is fed to a frozen language model. Only z and a small shared shift and scale are learned.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 230" role="img" aria-label="A tiny trainable low-dimensional vector z is up-projected by a frozen random matrix R into a full-width prompt embedding, which is fed to a frozen language model. Only z and a small shared shift and scale are learned.">
+  <style>
+text{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.f-title{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+.f-acc{fill:#0f6e6a}.f-mut{fill:#646b78}.f-line{fill:#a3a7ad}.f-none{fill:none}
+.f-soft{fill:rgba(22,26,34,.05)}.f-soft2{fill:rgba(22,26,34,.08)}
+.f-acc0{fill:rgba(15,110,106,.07)}.f-acc1{fill:rgba(15,110,106,.12)}.f-acc2{fill:rgba(15,110,106,.18)}
+.f-bad{fill:#d64550}.s-acc{stroke:#0f6e6a}.s-line{stroke:#a3a7ad}.s-bad{stroke:#d64550}
+@media (prefers-color-scheme:dark){
+svg{background:#0a0e17}
+.f-acc{fill:#6ee7c8}.f-mut{fill:#9aa3ad}.f-line{fill:#5b6370}
+.f-soft{fill:rgba(232,234,230,.05)}.f-soft2{fill:rgba(232,234,230,.08)}
+.f-acc0{fill:rgba(110,231,200,.07)}.f-acc1{fill:rgba(110,231,200,.12)}.f-acc2{fill:rgba(110,231,200,.18)}
+.f-bad{fill:#ff7b82}.s-acc{stroke:#6ee7c8}.s-line{stroke:#5b6370}.s-bad{stroke:#ff7b82}
+}
+  </style>
   <defs>
-    <marker id="up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#888"/>
+    <marker id="fig2-ulpt-projection-up" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="f-line" d="M0 0 L10 5 L0 10 z"/>
     </marker>
   </defs>
 
   <!-- z: trainable low-dim vector -->
-  <rect x="36" y="86" width="46" height="46" rx="9" fill="#e08e4522" stroke="#e08e45" stroke-width="2.5"/>
-  <text x="59" y="108" text-anchor="middle" font-size="17" font-weight="700" fill="#e08e45">z</text>
-  <text x="59" y="124" text-anchor="middle" font-size="9" fill="#e08e45">2D</text>
-  <text x="59" y="158" text-anchor="middle" font-size="11" font-weight="600" fill="#e08e45">trainable</text>
-  <text x="59" y="173" text-anchor="middle" font-size="11" fill="#e08e45">low-dim vector</text>
+  <rect class="f-acc1 s-acc" x="36" y="86" width="46" height="46" rx="9" stroke-width="2.5"/>
+  <text class="f-acc f-title" x="59" y="108" text-anchor="middle" font-size="19" font-weight="500">z</text>
+  <text class="f-acc" x="59" y="124" text-anchor="middle" font-size="9">2D</text>
+  <text class="f-acc" x="59" y="158" text-anchor="middle" font-size="11" font-weight="600">trainable</text>
+  <text class="f-acc" x="59" y="173" text-anchor="middle" font-size="11">low-dim vector</text>
 
   <!-- arrow z -> R -->
-  <line x1="84" y1="109" x2="142" y2="109" stroke="#888" stroke-width="2" marker-end="url(#up)"/>
-  <text x="112" y="102" text-anchor="middle" font-size="12" fill="#9aa0a6">×</text>
+  <line class="s-line" x1="84" y1="109" x2="142" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
+  <text class="f-mut" x="112" y="102" text-anchor="middle" font-size="12">×</text>
 
   <!-- R: frozen random matrix -->
-  <rect x="144" y="80" width="92" height="58" rx="10" fill="none" stroke="#888" stroke-width="2"/>
-  <text x="190" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#9aa0a6">R</text>
-  <text x="190" y="122" text-anchor="middle" font-size="9.5" fill="#9aa0a6">❄ frozen random</text>
-  <text x="190" y="170" text-anchor="middle" font-size="11" fill="#9aa0a6">fixed up-projection</text>
+  <rect class="s-line f-soft" x="144" y="80" width="92" height="58" rx="10" stroke-width="2"/>
+  <text class="f-mut f-title" x="190" y="104" text-anchor="middle" font-size="18" font-weight="500">R</text>
+  <text class="f-mut" x="190" y="122" text-anchor="middle" font-size="9.5">❄ frozen random</text>
+  <text class="f-mut" x="190" y="170" text-anchor="middle" font-size="11">fixed up-projection</text>
 
   <!-- arrow R -> p -->
-  <line x1="238" y1="109" x2="296" y2="109" stroke="#888" stroke-width="2" marker-end="url(#up)"/>
+  <line class="s-line" x1="238" y1="109" x2="296" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
 
   <!-- p: full-width prompt embedding -->
-  <rect x="298" y="92" width="150" height="34" rx="7" fill="#88888822" stroke="#888"/>
-  <text x="373" y="108" text-anchor="middle" font-size="13" font-weight="600" fill="#9aa0a6">prompt embedding</text>
-  <text x="373" y="121" text-anchor="middle" font-size="9.5" fill="#9aa0a6">full width (d-dim)</text>
-  <text x="373" y="170" text-anchor="middle" font-size="11" fill="#9aa0a6">what the model expects</text>
+  <rect class="f-soft s-line" x="298" y="92" width="150" height="34" rx="7"/>
+  <text class="f-mut" x="373" y="108" text-anchor="middle" font-size="13" font-weight="600">prompt embedding</text>
+  <text class="f-mut" x="373" y="121" text-anchor="middle" font-size="9.5">full width (d-dim)</text>
+  <text class="f-mut" x="373" y="170" text-anchor="middle" font-size="11">what the model expects</text>
 
   <!-- arrow p -> LLM -->
-  <line x1="450" y1="109" x2="508" y2="109" stroke="#888" stroke-width="2" marker-end="url(#up)"/>
-  <text x="479" y="100" text-anchor="middle" font-size="9.5" fill="#9aa0a6">prepend</text>
+  <line class="s-line" x1="450" y1="109" x2="508" y2="109" stroke-width="2" marker-end="url(#fig2-ulpt-projection-up)"/>
+  <text class="f-mut" x="479" y="100" text-anchor="middle" font-size="9.5">prepend</text>
 
   <!-- frozen LLM -->
-  <rect x="510" y="80" width="104" height="58" rx="11" fill="none" stroke="#e08e45" stroke-width="2.5"/>
-  <text x="562" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#e08e45">LLM</text>
-  <text x="562" y="124" text-anchor="middle" font-size="10" fill="#e08e45">❄ frozen</text>
+  <rect class="s-acc f-acc0" x="510" y="80" width="104" height="58" rx="11" stroke-width="2.5"/>
+  <text class="f-acc f-title" x="562" y="106" text-anchor="middle" font-size="18" font-weight="500">LLM</text>
+  <text class="f-acc" x="562" y="124" text-anchor="middle" font-size="10">❄ frozen</text>
 
   <!-- footnote -->
-  <text x="325" y="212" text-anchor="middle" font-size="12.5" font-weight="600" fill="#9aa0a6">Only <tspan fill="#e08e45">z</tspan> (+ a shared shift &amp; scale) is learned — the random matrix and model stay frozen.</text>
+  <text class="f-mut" x="325" y="212" text-anchor="middle" font-size="12.5" font-weight="600">Only <tspan class="f-acc">z</tspan> (+ a shared shift &amp; scale) is learned — the random matrix and model stay frozen.</text>
 </svg>
