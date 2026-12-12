@@ -31,7 +31,11 @@
 >
   {% if site.enable_publication_thumbnails %}
     <div class="col-sm-2 abbr">
-      {% if entry.preview %}
+      {% assign art_names = 'wk multipersona tokmem ulpt ptfer epr hrnn lost_in_translation long_context action_control' | split: ' ' %}
+      {% assign art = entry.preview | remove: '.png' %}
+      {% if art_names contains art %}
+        <div class="pub-art-tile">{% include pub_art/{{ art }}.svg %}</div>
+      {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
           <img class="preview rounded" src="{{ entry.preview }}" alt="" loading="lazy">
         {% else %}

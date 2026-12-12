@@ -1,0 +1,228 @@
+<!--
+  Accent colours a visitor can pick from the header (picker: header.liquid, script: aurora.js).
+  Inline rather than in main.css: the selectors only match attribute values set at runtime,
+  which PurgeCSS (run on deploy) can't see. Teal is the default and needs no rules.
+-->
+<script>
+  (() => {
+    try {
+      const a = localStorage.getItem('accent') || 'amber'; // brown is the default
+      if (a !== 'teal') document.documentElement.setAttribute('data-accent', a);
+    } catch (e) {}
+  })();
+</script>
+<style>
+  html[data-accent='blue'] {
+    --global-theme-color: #3b5a8f;
+    --global-theme-color-rgb: 59, 90, 143;
+    --global-hover-color: #2b4470;
+    --map-visited: rgba(59, 90, 143, 0.3);
+    --aurora-a: rgba(90, 130, 200, 0.2);
+  }
+  html[data-theme='dark'][data-accent='blue'] {
+    --global-theme-color: #a9bfe0;
+    --global-theme-color-rgb: 169, 191, 224;
+    --global-hover-color: #cddaee;
+    --map-visited: rgba(169, 191, 224, 0.3);
+    --aurora-a: rgba(110, 150, 220, 0.2);
+  }
+  html[data-accent='violet'] {
+    --global-theme-color: #635a9e;
+    --global-theme-color-rgb: 99, 90, 158;
+    --global-hover-color: #4a437a;
+    --map-visited: rgba(99, 90, 158, 0.3);
+    --aurora-a: rgba(130, 115, 210, 0.2);
+  }
+  html[data-theme='dark'][data-accent='violet'] {
+    --global-theme-color: #bdb6e3;
+    --global-theme-color-rgb: 189, 182, 227;
+    --global-hover-color: #d9d4f0;
+    --map-visited: rgba(189, 182, 227, 0.3);
+    --aurora-a: rgba(140, 125, 220, 0.22);
+  }
+  html[data-accent='rose'] {
+    --global-theme-color: #9e4a63;
+    --global-theme-color-rgb: 158, 74, 99;
+    --global-hover-color: #7a3649;
+    --map-visited: rgba(158, 74, 99, 0.3);
+    --aurora-a: rgba(220, 130, 155, 0.18);
+  }
+  html[data-theme='dark'][data-accent='rose'] {
+    --global-theme-color: #e7aebe;
+    --global-theme-color-rgb: 231, 174, 190;
+    --global-hover-color: #f2ccd6;
+    --map-visited: rgba(231, 174, 190, 0.3);
+    --aurora-a: rgba(220, 130, 160, 0.18);
+  }
+  html[data-accent='amber'] {
+    --global-theme-color: #8d6326;
+    --global-theme-color-rgb: 141, 99, 38;
+    --global-hover-color: #6c4b1c;
+    --map-visited: rgba(141, 99, 38, 0.3);
+    --aurora-a: rgba(225, 180, 110, 0.2);
+  }
+  html[data-theme='dark'][data-accent='amber'] {
+    --global-theme-color: #e3c286;
+    --global-theme-color-rgb: 227, 194, 134;
+    --global-hover-color: #efd9b0;
+    --map-visited: rgba(227, 194, 134, 0.3);
+    --aurora-a: rgba(225, 180, 110, 0.18);
+  }
+  html[data-accent='ink'] {
+    --global-theme-color: #2a2f3a;
+    --global-theme-color-rgb: 42, 47, 58;
+    --global-hover-color: #000000;
+    --map-visited: rgba(42, 47, 58, 0.3);
+  }
+  html[data-theme='dark'][data-accent='ink'] {
+    --global-theme-color: #e8eae6;
+    --global-theme-color-rgb: 232, 234, 230;
+    --global-hover-color: #ffffff;
+    --map-visited: rgba(232, 234, 230, 0.3);
+  }
+  /* Ink is plain: no aurora glow, and the spots that otherwise add violet stay monochrome */
+  html[data-accent='ink'] body::before,
+  html[data-accent='ink'] .about-page .focus-card::before,
+  html[data-accent='ink'] .blog-fig::before {
+    display: none;
+  }
+  html[data-accent='ink'] .about-page .section-heading::after {
+    background: linear-gradient(90deg, rgba(var(--global-theme-color-rgb), 0.5), var(--global-divider-color));
+  }
+  html[data-accent='ink'] .read-bar {
+    background: var(--global-theme-color);
+  }
+
+  /* Appearance control: one button (current colour + mode icon) opening a tray with
+     the mode (system / light / dark) above the colour swatches */
+  .appearance-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    margin-left: 0.25rem;
+  }
+  #appearance-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: 2rem;
+    padding: 0 0.6rem 0 0.5rem;
+    border: 1px solid var(--glass-edge);
+    border-radius: 999px;
+    background-color: var(--glass-card-bg);
+    color: var(--global-text-color);
+    cursor: pointer;
+    transition: border-color 0.15s ease;
+  }
+  #appearance-toggle:hover,
+  #appearance-toggle[aria-expanded='true'] {
+    border-color: rgba(var(--global-theme-color-rgb), 0.5);
+  }
+  #appearance-toggle .accent-dot {
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background-color: var(--global-theme-color);
+  }
+  #appearance-toggle .toggle-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+  .appearance-tray {
+    position: absolute;
+    z-index: 1080;
+    top: calc(100% + 0.9rem);
+    right: -0.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding: 0.6rem;
+    border: 1px solid var(--glass-edge);
+    border-radius: 1.1rem;
+    background-color: var(--global-bg-color);
+    box-shadow: var(--glass-pill-shadow);
+  }
+  #light-toggle[hidden] {
+    display: none !important;
+  }
+  .appearance-tray[hidden] {
+    display: none;
+  }
+  .mode-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border-radius: 999px;
+    background-color: rgba(var(--global-theme-color-rgb), 0.07);
+  }
+  .mode-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 1.9rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: var(--global-text-color-light);
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+  .mode-btn svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .mode-btn:hover {
+    color: var(--global-text-color);
+  }
+  .mode-btn[aria-pressed='true'] {
+    background-color: var(--global-bg-color);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    color: var(--global-theme-color);
+  }
+  .accent-row {
+    display: flex;
+    gap: 0.45rem;
+    padding: 0 0.1rem;
+  }
+  .accent-swatch {
+    width: 1.6rem;
+    height: 1.6rem;
+    padding: 0;
+    border: 2px solid var(--global-bg-color);
+    border-radius: 50%;
+    background-color: var(--sw);
+    box-shadow: 0 0 0 1px var(--glass-edge);
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .accent-swatch:hover {
+    transform: scale(1.12);
+  }
+  .accent-swatch[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--sw);
+  }
+  html[data-theme='dark'] .accent-swatch {
+    background-color: var(--sw-dark);
+  }
+  html[data-theme='dark'] .accent-swatch[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--sw-dark);
+  }
+  /* Phones: the tray opens in line inside the menu */
+  @media (max-width: 575.98px) {
+    .appearance-container {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.6rem;
+      margin-left: 0;
+      padding: 0.6rem 0;
+    }
+    .appearance-tray {
+      position: static;
+      box-shadow: none;
+    }
+  }
+</style>

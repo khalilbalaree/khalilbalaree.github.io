@@ -103,11 +103,13 @@
       });
       if (parts.length === 3 && !parts.some(isNaN)) colA = parts;
       colB = dark ? [170, 150, 255] : [110, 90, 220];
+      // With the ink colour the ribbon stays monochrome: black on light, grey on dark
+      if (document.documentElement.getAttribute("data-accent") === "ink") colB = dark ? [150, 155, 165] : [90, 95, 105];
     }
     readColours();
     new MutationObserver(readColours).observe(document.documentElement, {
       attributes: true,
-      attributeFilter: ["data-theme"],
+      attributeFilter: ["data-theme", "data-accent"],
     });
 
     var pointer = { x: -9999, y: -9999 };
@@ -684,7 +686,83 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // Appearance: one control for light/dark mode and the theme colour. Mode goes
+  // through theme.js; the colour is kept in this browser (applied before paint
+  // by the script in accent_style.liquid)
+  // ---------------------------------------------------------------------------
+  function setupAppearance() {
+    var btn = document.getElementById("appearance-toggle");
+    var tray = document.getElementById("appearance-tray");
+    if (!btn || !tray) return;
+    var root = document.documentElement;
+    var swatches = Array.prototype.slice.call(tray.querySelectorAll(".accent-swatch"));
+    var modes = Array.prototype.slice.call(tray.querySelectorAll(".mode-btn"));
+    function currentAccent() {
+      return root.getAttribute("data-accent") || "teal";
+    }
+    function currentMode() {
+      return root.getAttribute("data-theme-setting") || "system";
+    }
+    function mark() {
+      swatches.forEach(function (s) {
+        s.setAttribute("aria-pressed", s.getAttribute("data-accent") === currentAccent() ? "true" : "false");
+      });
+      modes.forEach(function (m) {
+        m.setAttribute("aria-pressed", m.getAttribute("data-mode") === currentMode() ? "true" : "false");
+      });
+    }
+    function open(show) {
+      tray.hidden = !show;
+      btn.setAttribute("aria-expanded", show ? "true" : "false");
+      if (show) {
+        mark();
+        var on = tray.querySelector('.mode-btn[aria-pressed="true"]') || modes[0];
+        if (on) on.focus();
+      }
+    }
+    btn.addEventListener("click", function () {
+      open(tray.hidden);
+    });
+    modes.forEach(function (m) {
+      m.addEventListener("click", function () {
+        var mode = m.getAttribute("data-mode");
+        if (typeof setThemeSetting === "function") {
+          if (typeof transTheme === "function") transTheme();
+          setThemeSetting(mode); // eslint-disable-line no-undef
+        }
+        mark();
+      });
+    });
+    swatches.forEach(function (s) {
+      s.addEventListener("click", function () {
+        var a = s.getAttribute("data-accent");
+        if (a === "teal") root.removeAttribute("data-accent");
+        else root.setAttribute("data-accent", a);
+        try {
+          localStorage.setItem("accent", a);
+        } catch (e) {}
+        mark();
+      });
+    });
+    document.addEventListener(
+      "pointerdown",
+      function (e) {
+        if (!tray.hidden && !tray.contains(e.target) && !btn.contains(e.target)) open(false);
+      },
+      true
+    );
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !tray.hidden) {
+        open(false);
+        btn.focus();
+      }
+    });
+    mark();
+  }
+
   function init() {
+    setupAppearance();
     setupReveals();
     setupManifold();
     setupWalker();

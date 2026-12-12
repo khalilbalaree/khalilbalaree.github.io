@@ -1679,3 +1679,235 @@ html[data-theme="dark"] {
     animation: none;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Phone menu: round button, large serif links that slide in, and the
+// appearance controls laid out right in the menu
+// ---------------------------------------------------------------------------
+
+@media (max-width: 575.98px) {
+  .navbar-toggler {
+    align-items: center;
+    width: 2.5rem;
+    border: 1px solid var(--glass-edge) !important;
+    border-radius: 50%;
+    background-color: var(--glass-card-bg);
+
+    .icon-bar {
+      width: 16px;
+      height: 1.6px;
+    }
+
+    .top-bar {
+      transform: translateY(5.6px) rotate(45deg);
+    }
+
+    .bottom-bar {
+      transform: translateY(-5.6px) rotate(-45deg);
+    }
+  }
+
+  .navbar .navbar-collapse {
+    text-align: center !important;
+  }
+
+  .navbar .navbar-collapse .navbar-nav {
+    align-items: center;
+    padding: 0.9rem 0 0.2rem;
+    border-top: 0 !important;
+
+    .nav-item {
+      width: 100%;
+    }
+
+    .nav-link {
+      display: block;
+      padding: 0.55rem 0 !important;
+      color: var(--global-text-color) !important;
+      font-family: $font-display;
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      text-align: center;
+    }
+
+    .nav-item.active > .nav-link {
+      color: var(--global-theme-color) !important;
+      font-weight: 500;
+    }
+  }
+
+  // Links slide in one after another as the menu opens
+  .navbar .navbar-collapse.show .nav-item,
+  .navbar .navbar-collapse.collapsing .nav-item {
+    animation: menu-item-in 0.38s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  @for $i from 1 through 6 {
+    .navbar .navbar-collapse .nav-item:nth-child(#{$i}) {
+      animation-delay: #{0.04 + $i * 0.05}s;
+    }
+  }
+
+  // Appearance: no pill to tap here, the controls sit right in the menu
+  .navbar .navbar-collapse .appearance-container {
+    align-items: center;
+    padding: 1.1rem 0 0.9rem;
+
+    #appearance-toggle {
+      display: none;
+    }
+
+    .appearance-tray,
+    .appearance-tray[hidden] {
+      display: flex !important;
+      gap: 0.7rem;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    .appearance-tray,
+    .appearance-tray[hidden] {
+      align-items: stretch;
+      width: 17rem;
+      max-width: 100%;
+      gap: 0.85rem;
+    }
+
+    .accent-row {
+      justify-content: space-between;
+      padding: 0;
+    }
+
+    .accent-swatch {
+      width: 2.1rem;
+      height: 2.1rem;
+    }
+
+    .mode-btn {
+      height: 2.4rem;
+    }
+  }
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    translate: -0.6rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar .navbar-collapse .nav-item {
+    animation: none !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Header name on the other pages: "Zijun" settles in, then "Wu" slides out
+// from behind it (echoing the Chinese name on the About page)
+// ---------------------------------------------------------------------------
+
+.navbar-brand {
+  .font-weight-bold {
+    display: inline-block;
+    animation: brand-first 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .brand-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    // room for descenders and the italic overhang
+    padding: 0.1em 0.12em 0.15em 0;
+    margin: -0.1em -0.12em -0.15em 0;
+  }
+
+  .brand-last {
+    display: inline-block;
+    animation: brand-last 0.75s 0.3s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+  }
+}
+
+@keyframes brand-first {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes brand-last {
+  from {
+    transform: translateX(-105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-brand .font-weight-bold,
+  .navbar-brand .brand-last {
+    animation: none;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Publication illustrations: a small abstract drawing per paper
+// ---------------------------------------------------------------------------
+
+.pub-art-tile {
+  aspect-ratio: 16 / 11;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--global-theme-color);
+  background: rgba(var(--global-theme-color-rgb), 0.06);
+  box-shadow: inset 0 0 0 1px rgba(var(--global-theme-color-rgb), 0.12);
+
+  .pub-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+.publications ol.bibliography li:hover .pub-art {
+  transform: scale(1.06);
+}
+
+// On phones the drawing becomes a short banner across the top of the card
+@media (max-width: 576px) {
+  .publications ol.bibliography li .abbr:has(.pub-art-tile) {
+    display: block !important;
+  }
+
+  .pub-art-tile {
+    aspect-ratio: auto;
+    height: 7.5rem;
+    margin-bottom: 0.9rem;
+  }
+
+  // The corner arrow sits inside the banner's corner instead of on its edge
+  .publications ol.bibliography li:has(.pub-art-tile) .card-arrow {
+    top: 1.55rem;
+    right: 1.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-art-tile .pub-art {
+    transition: none;
+  }
+}
