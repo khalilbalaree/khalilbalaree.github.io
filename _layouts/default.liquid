@@ -52,6 +52,7 @@
 
     <!-- JavaScripts -->
     {% include scripts/jquery.liquid %}
+    <script defer src="{{ '/assets/js/aurora.js' | relative_url | bust_file_cache }}"></script>
     {% include scripts/bootstrap.liquid %}
     {% include scripts/masonry.liquid %}
     {% include scripts/mermaid.liquid %}

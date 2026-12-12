@@ -3,24 +3,24 @@
  ******************************************************************************/
 
 :root {
-  --global-bg-color: #f8fafc;
-  --global-code-bg-color: rgba(29, 78, 216, 0.06);
-  --global-text-color: #172033;
-  --global-text-color-light: #64748b;
-  --global-theme-color-rgb: 29, 78, 216;
-  --global-theme-color: #1d4ed8;
-  --global-hover-color: #1e40af;
+  --global-bg-color: #fafaf7;
+  --global-code-bg-color: rgba(15, 110, 106, 0.07);
+  --global-text-color: #161a22;
+  --global-text-color-light: #646b78;
+  --global-theme-color-rgb: 15, 110, 106;
+  --global-theme-color: #0f6e6a;
+  --global-hover-color: #0a524f;
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-light};
   --global-footer-text-color: #{$grey-color-dark};
   --global-footer-link-color: #{$black-color};
   --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(23, 32, 51, 0.12);
+  --global-divider-color: rgba(22, 26, 34, 0.11);
   --global-card-bg-color: #{$white-color};
   --global-highlight-color: #f59e0b;
 
   // Frosted glass surfaces
-  --glass-bar-bg: rgba(248, 250, 252, 0.68);
+  --glass-bar-bg: rgba(250, 250, 247, 0.7);
   --glass-card-bg: rgba(255, 255, 255, 0.55);
   --glass-card-hover-bg: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(255, 255, 255, 0.75);
@@ -31,11 +31,16 @@
   --glass-pill-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.02));
   --glass-pill-shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
 
+  // Aurora glow behind the top of each page
+  --aurora-a: rgba(45, 190, 160, 0.26);
+  --aurora-b: rgba(120, 110, 240, 0.17);
+  --aurora-c: rgba(80, 200, 230, 0.16);
+
   // World maps (travel page and about-page card)
-  --map-ocean: #eef2f7;
-  --map-land: #dde3ec;
-  --map-border: #f8fafc;
-  --map-visited: rgba(29, 78, 216, 0.28);
+  --map-ocean: #f0f1ec;
+  --map-land: #dfe2da;
+  --map-border: #fafaf7;
+  --map-visited: rgba(15, 110, 106, 0.38);
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -71,23 +76,23 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #0b1220;
-  --global-code-bg-color: rgba(147, 197, 253, 0.12);
-  --global-text-color: #e5e7eb;
-  --global-text-color-light: #94a3b8;
-  --global-theme-color-rgb: 147, 197, 253;
-  --global-theme-color: #93c5fd;
-  --global-hover-color: #bfdbfe;
-  --global-hover-text-color: #0b1220;
+  --global-bg-color: #0a0e17;
+  --global-code-bg-color: rgba(110, 231, 200, 0.1);
+  --global-text-color: #e8eae6;
+  --global-text-color-light: #9aa3ad;
+  --global-theme-color-rgb: 110, 231, 200;
+  --global-theme-color: #6ee7c8;
+  --global-hover-color: #a7f3dd;
+  --global-hover-text-color: #0a0e17;
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
   --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color-light};
   --global-divider-color: rgba(229, 231, 235, 0.14);
-  --global-card-bg-color: #111827;
+  --global-card-bg-color: #111722;
   --global-highlight-color: #facc15;
 
-  --glass-bar-bg: rgba(11, 18, 32, 0.62);
+  --glass-bar-bg: rgba(10, 14, 23, 0.62);
   --glass-card-bg: rgba(17, 24, 39, 0.5);
   --glass-card-hover-bg: rgba(30, 41, 59, 0.62);
   --glass-border: rgba(255, 255, 255, 0.08);
@@ -97,10 +102,14 @@ html[data-theme="dark"] {
   --glass-pill-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
   --glass-pill-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
 
-  --map-ocean: #0d1526;
+  --aurora-a: rgba(60, 220, 170, 0.22);
+  --aurora-b: rgba(140, 110, 255, 0.2);
+  --aurora-c: rgba(70, 180, 255, 0.14);
+
+  --map-ocean: #0d1320;
   --map-land: #1c2638;
-  --map-border: #0b1220;
-  --map-visited: rgba(147, 197, 253, 0.3);
+  --map-border: #0a0e17;
+  --map-visited: rgba(110, 231, 200, 0.32);
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
