@@ -761,8 +761,52 @@
     mark();
   }
 
+  // Research focus cards: the description opens only when a card is clicked
+  function setupFocusCards() {
+    const wrap = document.querySelector(".focus-cards");
+    if (!wrap) return;
+    wrap.classList.add("is-collapsible");
+    wrap.querySelectorAll(".focus-card").forEach(function (card) {
+      const label = card.querySelector(".focus-label");
+      const more = card.querySelector("p");
+      if (!more) return;
+      card.setAttribute("role", "button");
+      card.setAttribute("tabindex", "0");
+      card.setAttribute("aria-expanded", "false");
+      if (label) card.setAttribute("aria-label", label.textContent.trim());
+      // Wrap the text so it can open to its exact height
+      const wrapMore = document.createElement("div");
+      wrapMore.className = "focus-more";
+      const inner = document.createElement("div");
+      more.parentNode.insertBefore(wrapMore, more);
+      wrapMore.appendChild(inner);
+      inner.appendChild(more);
+      function toggle() {
+        const on = !card.classList.contains("is-open");
+        // Side by side (wider screens) the three open and close together
+        const together = window.matchMedia("(min-width: 701px)").matches;
+        const targets = together ? wrap.querySelectorAll(".focus-card") : [card];
+        targets.forEach(function (c) {
+          c.classList.toggle("is-open", on);
+          c.setAttribute("aria-expanded", on ? "true" : "false");
+        });
+      }
+      card.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        toggle();
+      });
+      card.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggle();
+        }
+      });
+    });
+  }
+
   function init() {
     setupAppearance();
+    setupFocusCards();
     setupReveals();
     setupManifold();
     setupWalker();
