@@ -47,7 +47,7 @@ navbar_autohide: false # hide the fixed navbar while scrolling down, show it on 
 footer_fixed: false
 
 # Dimensions
-max_width: 800px
+max_width: 1000px
 
 # TODO: add layout settings (single page vs. multi-page)
 

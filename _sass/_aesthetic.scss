@@ -1510,3 +1510,13 @@ html[data-theme="dark"] {
     border-radius: 16px;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Blog posts keep a comfortable reading width inside the wider site
+// ---------------------------------------------------------------------------
+
+.post-reading > * {
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
