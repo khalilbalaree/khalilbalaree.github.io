@@ -76,29 +76,29 @@
 }
 
 html[data-theme="dark"] {
-  --global-bg-color: #0a0e17;
+  --global-bg-color: #07080c; // ink: near-black with a faint blue
   --global-code-bg-color: rgba(110, 231, 200, 0.1);
   --global-text-color: #e8eae6;
   --global-text-color-light: #9aa3ad;
   --global-theme-color-rgb: 110, 231, 200;
   --global-theme-color: #6ee7c8;
   --global-hover-color: #a7f3dd;
-  --global-hover-text-color: #0a0e17;
+  --global-hover-text-color: #07080c;
   --global-footer-bg-color: #{$grey-color-dark};
   --global-footer-text-color: #{$grey-color-light};
   --global-footer-link-color: #{$white-color};
   --global-distill-app-color: #{$grey-color-light};
   --global-divider-color: rgba(229, 231, 235, 0.14);
-  --global-card-bg-color: #111722;
+  --global-card-bg-color: #0e1016;
   --global-highlight-color: #facc15;
 
-  --glass-bar-bg: rgba(10, 14, 23, 0.62);
-  --glass-card-bg: rgba(17, 24, 39, 0.5);
-  --glass-card-hover-bg: rgba(30, 41, 59, 0.62);
+  --glass-bar-bg: rgba(7, 8, 12, 0.62);
+  --glass-card-bg: rgba(18, 20, 27, 0.5);
+  --glass-card-hover-bg: rgba(28, 31, 40, 0.62);
   --glass-border: transparent; // no top sheen: it thins unevenly around rounded corners
   --glass-edge: rgba(255, 255, 255, 0.045);
   --glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
-  --glass-pill-bg: rgba(15, 23, 42, 0.32);
+  --glass-pill-bg: rgba(12, 14, 20, 0.32);
   --glass-pill-sheen: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
   --glass-pill-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 1px 3px rgba(0, 0, 0, 0.25);
 
@@ -106,9 +106,9 @@ html[data-theme="dark"] {
   --aurora-b: rgba(140, 110, 255, 0.2);
   --aurora-c: rgba(70, 180, 255, 0.14);
 
-  --map-ocean: #0d1320;
-  --map-land: #1c2638;
-  --map-border: #0a0e17;
+  --map-ocean: #0a0b10;
+  --map-land: #191c25;
+  --map-border: #07080c;
   --map-visited: rgba(110, 231, 200, 0.32);
 
   --global-tip-block: #42b983;
