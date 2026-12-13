@@ -1,6 +1,8 @@
-<!-- Site search in the about-page header. Pages, blog posts and travel places come from
-     /assets/search.json; publications are read from the rendered /publications/ page so they
-     always match papers.bib. Styles are in navbar_search_style.liquid, loaded in <head>. -->
+<!--
+  Site search in the about-page header. Pages, blog posts and travel places come from
+  /assets/search.json; publications are read from the rendered /publications/ page so they
+  always match papers.bib. Styles are in navbar_search_style.liquid, loaded in <head>.
+-->
 <script>
   (() => {
     const form = document.querySelector('.navbar-search');
@@ -105,7 +107,41 @@
       setActive(-1);
     };
 
-    const render = (results) => {
+    // Small line icons that tell the kinds of result apart at a glance
+    const kindIcon = {
+      Publication: '<path d="M4.5 2.5h5l3 3v8h-8z"/><path d="M9.5 2.5v3h3M6.5 9h4M6.5 11.5h4"/>',
+      Blog: '<path d="M3 13l.6-2.6L10.8 3.2l2 2-7.2 7.2z"/><path d="M9.6 4.4l2 2"/>',
+      Page: '<circle cx="8" cy="8" r="5.5"/><path d="M10.2 5.8L9 9 5.8 10.2 7 7z"/>',
+      Travel: '<path d="M8 14s4.5-4.2 4.5-7.5a4.5 4.5 0 0 0-9 0C3.5 9.8 8 14 8 14z"/><circle cx="8" cy="6.5" r="1.6"/>',
+    };
+
+    // The title with the typed words marked
+    const markTitle = (el, text, words) => {
+      const key = fold(text);
+      const hits = [];
+      words.forEach((w) => {
+        let i = key.indexOf(w);
+        while (w && i !== -1) {
+          // Only at the start of a word, so a few letters don't light up mid-word
+          if (i === 0 || !/[a-z0-9]/.test(key[i - 1])) hits.push([i, i + w.length]);
+          i = key.indexOf(w, i + w.length);
+        }
+      });
+      hits.sort((a, b) => a[0] - b[0]);
+      let at = 0;
+      hits.forEach(([s, e]) => {
+        if (s < at) return;
+        if (s > at) el.append(text.slice(at, s));
+        const m = document.createElement('mark');
+        m.className = 'navbar-search-hit';
+        m.textContent = text.slice(s, e);
+        el.append(m);
+        at = e;
+      });
+      if (at < text.length) el.append(text.slice(at));
+    };
+
+    const render = (results, words = []) => {
       rows = [];
       active = -1;
       input.removeAttribute('aria-activedescendant');
@@ -123,13 +159,19 @@
         row.id = `navbar-search-option-${i}`;
         row.href = item.url;
         row.setAttribute('role', 'option');
+        const kind = document.createElement('span');
+        kind.className = 'navbar-search-kind';
+        kind.innerHTML = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${kindIcon[item.type] || kindIcon.Page}</svg>`;
+        const text = document.createElement('span');
+        text.className = 'navbar-search-text';
         const title = document.createElement('span');
         title.className = 'navbar-search-title';
-        title.textContent = item.title;
+        markTitle(title, item.title, words);
         const sub = document.createElement('span');
         sub.className = 'navbar-search-sub';
         sub.textContent = [item.type, item.sub].filter(Boolean).join(' · ');
-        row.append(title, sub);
+        text.append(title, sub);
+        row.append(kind, text);
         panel.append(row);
         rows.push(row);
       });
@@ -142,7 +184,7 @@
     const update = async () => {
       const ticket = ++pending;
       const items = await load();
-      if (ticket === pending) render(search(items, input.value));
+      if (ticket === pending) render(search(items, input.value), fold(input.value).trim().split(/\s+/).filter(Boolean));
     };
 
     input.addEventListener('focus', () => {

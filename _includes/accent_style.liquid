@@ -6,6 +6,56 @@
 <script>
   (() => {
     try {
+      // Arriving from the About page: the header name plays its reveal (other moves stay still).
+      // The About page leaves a short-lived note when you leave it
+      try {
+        {% if page.permalink == '/' %}
+        window.addEventListener('pagehide', () => sessionStorage.setItem('left-intro', String(Date.now())));
+        {% else %}
+        const left = Number(sessionStorage.getItem('left-intro'));
+        sessionStorage.removeItem('left-intro');
+        if (left && Date.now() - left < 5000) document.documentElement.classList.add('from-intro');
+        {% endif %}
+      } catch (e) {}
+      // The header's parts get their transition names only while a page switch runs: a named
+      // element can't blur what's behind it, which would leave the glass bar and menus see-through
+      const vtParts = [
+        ['#navbar', 'site-bar'],
+        ['#navbar .navbar-search, #navbar .navbar-brand.title', 'bar-lead'],
+        ['#navbar .navbar-nav', 'bar-links'],
+      ];
+      // The search box / name only animates when the switch involves the About page; between
+      // other pages the name is the same, so it is left untouched (no blink)
+      const isIntro = {% if page.permalink == '/' %}true{% else %}false{% endif %};
+      const bare = (u) => {
+        try {
+          return new URL(u, location.href).pathname.replace(/index\.html$/, '');
+        } catch (e) {
+          return '';
+        }
+      };
+      const introPath = () => {
+        const a = document.querySelector('#navbar .navbar-nav a.nav-link');
+        return a ? bare(a.href) : bare('{{ "/" | relative_url }}');
+      };
+      const vtName = (on, lead) =>
+        vtParts.forEach(([sel, name]) =>
+          document.querySelectorAll(sel).forEach((el) => (el.style.viewTransitionName = on && (lead || name !== 'bar-lead') ? name : ''))
+        );
+      window.addEventListener('pageswap', (e) => {
+        if (!e.viewTransition) return;
+        const to = e.activation && e.activation.entry ? bare(e.activation.entry.url) : '';
+        vtName(true, isIntro || to === introPath());
+      });
+      window.addEventListener('pageshow', () => vtName(false));
+      window.addEventListener('pagereveal', (e) => {
+        if (!e.viewTransition) return;
+        const from = e.activation && e.activation.from ? bare(e.activation.from.url) : '';
+        vtName(true, isIntro || from === introPath());
+        e.viewTransition.finished.finally(() => vtName(false));
+      });
+      // Browsers without corner-shape (Safari, Firefox) get the same corners drawn with masks
+      if (!(window.CSS && CSS.supports('corner-shape', 'round'))) document.documentElement.classList.add('no-cs');
       const a = localStorage.getItem('accent') || 'amber'; // brown is the default
       if (a !== 'teal') document.documentElement.setAttribute('data-accent', a);
     } catch (e) {}
@@ -245,6 +295,86 @@
     .appearance-tray {
       position: static;
       box-shadow: none;
+    }
+  }
+  /* Moving between pages, the header carries over: leaving the About page, the search field
+     shrinks into the name (and back again on return) while the bar resizes. The rest of the
+     page switches at once, as before. Browsers without view transitions simply switch. */
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    display: none;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  /* Links keep their real size and glide to their new place as the bar resizes */
+  ::view-transition-old(bar-links),
+  ::view-transition-new(bar-links) {
+    width: auto;
+    height: 100%;
+    object-fit: none;
+    object-position: left center;
+  }
+  /* One copy of the bar and of the links resizes and glides (no double image while they
+     cross-fade) */
+  ::view-transition-old(site-bar),
+  ::view-transition-old(bar-links) {
+    animation: bar-fade-out 0.12s linear both;
+  }
+  ::view-transition-new(site-bar),
+  ::view-transition-new(bar-links) {
+    animation: none;
+  }
+  ::view-transition-group(site-bar),
+  ::view-transition-group(bar-links) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* The search box and the name don't morph into each other: the outgoing one shrinks a
+     little and fades out quickly, then the incoming one appears in its own place */
+  ::view-transition-group(bar-lead) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  ::view-transition-old(bar-lead),
+  ::view-transition-new(bar-lead) {
+    width: auto;
+    height: 100%;
+    object-fit: none;
+    object-position: left center;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(bar-lead) {
+    animation: bar-lead-out 0.2s ease-in both;
+  }
+  ::view-transition-new(bar-lead) {
+    animation: bar-lead-in 0.3s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  @keyframes bar-lead-out {
+    to {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+  }
+  @keyframes bar-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes bar-lead-in {
+    from {
+      opacity: 0;
+    }
+  }
+  /* Arriving from About the name plays its own reveal; it just waits for the search box to go */
+  html.from-intro::view-transition-new(bar-lead) {
+    animation: bar-lead-in 0.01s 0.2s both;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    @view-transition {
+      navigation: none;
     }
   }
 </style>

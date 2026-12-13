@@ -84,38 +84,30 @@ selected_papers: false
 
 <section class="about-section">
   <h2 class="section-heading">Experience</h2>
-  <div class="exp-cards">
-    <article class="exp-card">
-      <div class="exp-top">
-        <span class="exp-icon"><i class="fa-solid fa-flask" aria-hidden="true"></i></span>
-        <span class="exp-date">2026</span>
-      </div>
-      <h3 class="exp-title">Machine Learning Researcher</h3>
-      <div class="exp-place">RBC Borealis, Vancouver</div>
-    </article>
-    <article class="exp-card">
-      <div class="exp-top">
-        <span class="exp-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
-        <span class="exp-date">2024</span>
-      </div>
-      <h3 class="exp-title">Applied Scientist Intern</h3>
-      <div class="exp-place">Amazon Web Services, Vancouver</div>
-    </article>
-    <article class="exp-card exp-card-wide">
-      <div class="exp-main">
-        <div class="exp-top">
-          <span class="exp-icon"><i class="fa-solid fa-chalkboard-user" aria-hidden="true"></i></span>
-        </div>
-        <h3 class="exp-title">Teaching Assistant</h3>
-        <div class="exp-place">University of Alberta</div>
-      </div>
+  <ol class="edu-path exp-path">
+    <li class="edu-step">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-title">Teaching Assistant</span>
+      <span class="edu-place">University of Alberta</span>
       <ul class="exp-courses">
         <li><span>CMPUT 175</span> Foundations of Computation</li>
         <li><span>CMPUT 301</span> Software Engineering</li>
         <li><span>CMPUT 466</span> Machine Learning</li>
       </ul>
-    </article>
-  </div>
+    </li>
+    <li class="edu-step">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-date">2024</span>
+      <span class="edu-title">Applied Scientist Intern</span>
+      <span class="edu-place">Amazon Web Services, Vancouver</span>
+    </li>
+    <li class="edu-step is-now">
+      <span class="edu-node" aria-hidden="true"></span>
+      <span class="edu-date">2026</span>
+      <span class="edu-title">Machine Learning Researcher</span>
+      <span class="edu-place">RBC Borealis, Vancouver</span>
+    </li>
+  </ol>
 </section>
 
 <section class="about-section">
