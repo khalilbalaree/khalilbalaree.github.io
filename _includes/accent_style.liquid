@@ -54,8 +54,6 @@
         vtName(true, isIntro || from === introPath());
         e.viewTransition.finished.finally(() => vtName(false));
       });
-      // Browsers without corner-shape (Safari, Firefox) get the same corners drawn with masks
-      if (!(window.CSS && CSS.supports('corner-shape', 'round'))) document.documentElement.classList.add('no-cs');
       const a = localStorage.getItem('accent') || 'amber'; // brown is the default
       if (a !== 'teal') document.documentElement.setAttribute('data-accent', a);
     } catch (e) {}
