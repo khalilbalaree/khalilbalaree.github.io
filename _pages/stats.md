@@ -35,11 +35,6 @@ noindex: true
   {% endfor %}
 </ol>
 
-<section class="stats-locations" hidden>
-<h2 class="stats-heading">Locations</h2>
-<ol class="stats-pages"></ol>
-</section>
-
 <p class="stats-note">Counts update every few hours.</p>
 
 <style>
@@ -121,9 +116,6 @@ noindex: true
     text-align: right;
     font-variant-numeric: tabular-nums;
   }
-  .stats-locations {
-    margin-top: 2.5rem;
-  }
   .stats-note {
     margin-top: 1.5rem;
     color: var(--global-text-color-light);
@@ -156,27 +148,6 @@ noindex: true
           row.parentNode.appendChild(row);
         });
     });
-
-    const loc = document.querySelector('.stats-locations');
-    fetch('{{ "/stats/locations.json" | relative_url }}', { cache: 'no-store' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => {
-        const list = ((d && d.stats) || []).filter((s) => s.count > 0);
-        if (!list.length) return;
-        const max = Math.max(...list.map((s) => s.count));
-        const ol = loc.querySelector('ol');
-        list.forEach((s) => {
-          const li = document.createElement('li');
-          li.className = 'stats-row';
-          li.innerHTML = '<span class="stats-name"></span><span class="stats-bar"><span></span></span><span class="stats-count"></span>';
-          li.querySelector('.stats-name').textContent = s.name || s.id || '?';
-          li.querySelector('.stats-count').textContent = fmt(s.count);
-          ol.appendChild(li);
-          requestAnimationFrame(() => (li.querySelector('.stats-bar > span').style.width = (s.count / max) * 100 + '%'));
-        });
-        loc.hidden = false;
-      })
-      .catch(() => {});
   })();
 </script>
 
