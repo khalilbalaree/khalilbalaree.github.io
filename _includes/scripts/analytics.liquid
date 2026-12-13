@@ -22,3 +22,7 @@
     cronitor('config', { clientKey: '{{site.cronitor_analytics}}' });
   </script>
 {% endif %}
+{% if site.goatcounter and page.permalink != '/stats/' %}
+  <!-- GoatCounter: privacy-friendly visit counts, no cookies -->
+  <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+{% endif %}

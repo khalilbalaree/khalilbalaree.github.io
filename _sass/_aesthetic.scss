@@ -2597,3 +2597,8 @@ html[data-theme="dark"] .navbar.fixed-top::before {
 html[data-theme="dark"] .navbar.fixed-top::after {
   border-color: rgba(255, 255, 255, 0.1);
 }
+
+// No divider line beside the section headings
+.about-page .section-heading::after {
+  display: none !important;
+}
