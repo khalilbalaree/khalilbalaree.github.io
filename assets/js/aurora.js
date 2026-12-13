@@ -292,10 +292,25 @@
       cat.classList.remove("hop");
       void cat.offsetWidth; // restart the animation
       cat.classList.add("hop");
+      secretPoke();
     });
     cat.addEventListener("animationend", function (e) {
       if (e.animationName === "ua-hop") cat.classList.remove("hop");
     });
+  }
+
+  // Five quick pokes on UA open the hidden visitor stats page
+  var pokeTimes = [];
+  function secretPoke() {
+    var now = Date.now();
+    pokeTimes.push(now);
+    pokeTimes = pokeTimes.filter(function (t) {
+      return now - t < 2500;
+    });
+    if (pokeTimes.length >= 5) {
+      pokeTimes = [];
+      window.location.href = "/stats/";
+    }
   }
 
   // ---------------------------------------------------------------------------
@@ -561,6 +576,7 @@
       el.classList.remove("hop");
       void el.offsetWidth;
       el.classList.add("hop");
+      secretPoke();
       // Interrupted (or woken): he looks at you, then carries on
       if (!entering) {
         setState("sit", performance.now());
