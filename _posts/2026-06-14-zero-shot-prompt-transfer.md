@@ -35,7 +35,7 @@ BERT-base and drop it straight into RoBERTa-base — same 768-dimensional width,
 copy is at least *possible* — and accuracy falls to about **0.1%**.
 
 <figure class="blog-fig">
-  <a class="fig-link" href="{{ '/assets/img/blog/fig1-cpt-problem.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">{% include figures/fig1-cpt-problem.svg %}</a>
+  {% include figures/fig1-cpt-problem.svg %}
   <figcaption>The same coordinates mean different things on different maps, so a direct copy fails.</figcaption>
 </figure>
 
@@ -64,7 +64,7 @@ target's word embeddings fixes that. It barely matters when source and target ar
 same model, but it matters a lot when they differ.
 
 <figure class="blog-fig">
-  <a class="fig-link" href="{{ '/assets/img/blog/fig2-cpt-relative.svg' | relative_url }}" target="_blank" rel="noopener" title="Open full-size figure">{% include figures/fig2-cpt-relative.svg %}</a>
+  {% include figures/fig2-cpt-relative.svg %}
   <figcaption>Encode the prompt as relations to shared words, then find the prompt in the new model with the same relations.</figcaption>
 </figure>
 

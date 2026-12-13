@@ -16,9 +16,16 @@
   // ---------------------------------------------------------------------------
   function setupReveals() {
     if (reduce || !("IntersectionObserver" in window)) return;
+    // Only on the first page of a visit: switching to another page shows its content
+    // straight away, with nothing fading in again
+    var seen = false;
+    try {
+      seen = sessionStorage.getItem("seen-site") === "1";
+      sessionStorage.setItem("seen-site", "1");
+    } catch (e) {}
+    if (seen) return;
     var els = document.querySelectorAll(".about-page .about-section, .publications ol.bibliography > li, .blog-page .blog-card");
     if (!els.length) return;
-    document.documentElement.classList.add("js-reveal");
     var io = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (e) {
@@ -31,11 +38,14 @@
       { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
     );
     els.forEach(function (el) {
-      // Anything already on screen shows at once, without waiting for a scroll
+      // Anything already on screen is simply there (no fade-in when a page opens); only
+      // what's further down rises in as you scroll to it
       var r = el.getBoundingClientRect();
-      if (r.top < window.innerHeight * 0.92) el.classList.add("is-visible");
+      if (r.top < window.innerHeight) el.classList.add("is-visible");
       else io.observe(el);
     });
+    // Switched on only now, in the same moment, so on-screen content never animates
+    document.documentElement.classList.add("js-reveal");
     // Safety net: never leave content hidden
     setTimeout(function () {
       els.forEach(function (el) {
@@ -304,13 +314,15 @@
       '<g class="pose p-walk">' +
       '<ellipse class="w-shadow" cx="50" cy="63" rx="34" ry="3"/>' +
       '<path class="w-tail" d="M22 36 C10 34 4 24 8 12"/>' +
-      '<rect class="w-leg far lb" x="27" y="42" width="8" height="20" rx="4"/>' +
-      '<rect class="w-leg far lf" x="63" y="42" width="8" height="20" rx="4"/>' +
+      '<g class="w-leg far lb"><rect x="27" y="42" width="8" height="20" rx="4"/><ellipse class="w-paw far" cx="31" cy="60.8" rx="4.6" ry="2.2"/></g>' +
+      '<g class="w-leg far lf"><rect x="63" y="42" width="8" height="20" rx="4"/><ellipse class="w-paw far" cx="67" cy="60.8" rx="4.6" ry="2.2"/></g>' +
       '<ellipse class="w-body" cx="47" cy="40" rx="29" ry="15"/>' +
-      '<rect class="w-leg near rb" x="21" y="43" width="9" height="20" rx="4.5"/>' +
-      '<rect class="w-leg near rf" x="58" y="43" width="9" height="20" rx="4.5"/>' +
-      '<path class="w-ear" d="M65 19 L66.5 8 Q68 5 71 7.5 L77 14 Z"/>' +
-      '<path class="w-ear" d="M79 13 L84.5 6 Q87 4.5 87.8 7.5 L89.5 17 Z"/>' +
+      '<g class="w-leg near rb"><rect x="21" y="43" width="9" height="20" rx="4.5"/><ellipse class="w-paw" cx="25.5" cy="61.8" rx="5.1" ry="2.2"/></g>' +
+      '<g class="w-leg near rf"><rect x="58" y="43" width="9" height="20" rx="4.5"/><ellipse class="w-paw" cx="62.5" cy="61.8" rx="5.1" ry="2.2"/></g>' +
+      '<path class="w-ear" d="M65 19 L67.6 10 Q68.7 7.8 71 9.7 L77 14 Z"/>' +
+      '<path class="w-ear-in" d="M67.7 16.6 L69 12.2 Q69.6 11 70.7 12 L73.7 14.1 Z"/>' +
+      '<path class="w-ear" d="M79 13 L84.4 8.2 Q86.3 7 86.9 9.3 L89.5 17 Z"/>' +
+      '<path class="w-ear-in" d="M81.9 13 L84.6 10.6 Q85.5 10 85.8 11.1 L87.1 15 Z"/>' +
       '<circle class="w-head" cx="78" cy="25" r="15.5"/>' +
       '<ellipse class="w-muzzle" cx="85" cy="31" rx="9" ry="6.5"/>' +
       '<circle class="w-eye" cx="84" cy="23" r="3.3"/>' +
@@ -322,13 +334,19 @@
       // Sitting: haunches down, front legs straight, tail wrapped round the paws
       '<g class="pose p-sit">' +
       '<ellipse class="w-shadow" cx="50" cy="63" rx="26" ry="3"/>' +
+      // Tail behind, the haunch and chest, then the two front legs side by side coming down
+      // from the chest (the far one a shade darker), each ending in a small light paw
+      '<path class="s-tail" d="M24 55 C22 65 40 66 54 62"/>' +
       '<ellipse class="w-body" cx="39" cy="49" rx="19" ry="13.5"/>' +
       '<ellipse class="w-body" cx="54" cy="39" rx="13.5" ry="19" transform="rotate(-14 54 39)"/>' +
-      '<rect class="w-leg far" x="54" y="40" width="7" height="22" rx="3.5"/>' +
-      '<rect class="w-leg near" x="60.5" y="40" width="8" height="22" rx="4"/>' +
-      '<path class="s-tail" d="M24 55 C22 65 44 66 62 61.5"/>' +
-      '<path class="w-ear" d="M50 13 L51.5 2 Q53 -1 56 1.5 L62 8 Z"/>' +
-      '<path class="w-ear" d="M64 7 L69.5 0 Q72 -1.5 72.8 1.5 L74.5 11 Z"/>' +
+      '<rect class="w-leg far" x="56.5" y="44" width="6.5" height="17.5" rx="3.25"/>' +
+      '<rect class="w-leg near" x="63.5" y="42" width="7" height="19.5" rx="3.5"/>' +
+      '<ellipse class="w-paw far" cx="59.6" cy="61.4" rx="4" ry="2.2"/>' +
+      '<ellipse class="w-paw" cx="67.4" cy="61.4" rx="4.5" ry="2.4"/>' +
+      '<path class="w-ear" d="M50 13 L52.6 4 Q53.7 1.8 56 3.7 L62 8 Z"/>' +
+      '<path class="w-ear-in" d="M52.7 10.6 L54 6.2 Q54.6 5 55.7 6 L58.7 8.1 Z"/>' +
+      '<path class="w-ear" d="M64 7 L69.4 2.2 Q71.3 1 71.9 3.3 L74.5 11 Z"/>' +
+      '<path class="w-ear-in" d="M66.9 7 L69.6 4.6 Q70.5 4 70.8 5.1 L72.1 9 Z"/>' +
       '<circle class="w-head" cx="63" cy="19" r="15.5"/>' +
       '<ellipse class="w-muzzle" cx="70" cy="25" rx="9" ry="6.5"/>' +
       '<circle class="w-eye" cx="69" cy="17" r="3.3"/>' +
@@ -346,8 +364,10 @@
       "</g>" +
       '<path class="s-tail s-tail-sleep" d="M18 55 C18 66 56 66 70 61"/>' +
       '<ellipse class="w-muzzle" cx="84" cy="59.5" rx="6.5" ry="3.2"/>' +
-      '<path class="w-ear" d="M60 42 L61.5 32.5 Q63 30 65.5 32 L70 37 Z"/>' +
-      '<path class="w-ear" d="M71.5 36 L76 30.5 Q78 29.5 78.8 32 L80.5 39.5 Z"/>' +
+      '<path class="w-ear" d="M60 42 L62.3 34.2 Q63.5 32.3 65.4 33.8 L70 37 Z"/>' +
+      '<path class="w-ear-in" d="M62.3 39.8 L63.5 35.9 Q64 35 65 35.7 L67.3 37.3 Z"/>' +
+      '<path class="w-ear" d="M71.5 36 L76 32.2 Q77.5 31.5 78.1 33.4 L80.5 39.5 Z"/>' +
+      '<path class="w-ear-in" d="M73.9 36.1 L76.2 34.2 Q76.9 33.8 77.2 34.8 L78.4 37.8 Z"/>' +
       '<circle class="w-head" cx="72" cy="48" r="13"/>' +
       '<ellipse class="w-muzzle" cx="78" cy="53" rx="8" ry="5.5"/>' +
       '<path class="s-shut" d="M73 46.5 q2.8 2.2 5.6 0"/>' +

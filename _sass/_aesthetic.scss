@@ -1206,8 +1206,19 @@ html.aurora-storm {
     transform-origin: 50% 0;
   }
 
-  .w-muzzle {
+  .w-muzzle,
+  .w-paw {
     fill: var(--fur-light);
+  }
+
+  .w-paw.far {
+    fill: var(--fur);
+  }
+
+  // Soft inside of the ears
+  .w-ear-in {
+    fill: #b9999d;
+    opacity: 0.55;
   }
 
   .w-eye {
@@ -1252,6 +1263,7 @@ html.aurora-storm {
     .w-body,
     .w-head,
     .w-ear,
+    .w-ear-in,
     .w-muzzle,
     .w-eye,
     .w-pupil,
@@ -1339,6 +1351,10 @@ html.aurora-storm {
     }
   }
 
+  &.facing-left .ua-bubble {
+    left: 30%;
+  }
+
   &.facing-left .w-zzz {
     right: auto;
     left: 10px;
@@ -1346,8 +1362,10 @@ html.aurora-storm {
 
   .ua-bubble {
     position: absolute;
-    left: 50%;
-    top: -1.9rem;
+    z-index: 2; // in front of the drawing, never behind his head
+    // Above his head (which sits towards the front), high enough to clear a hop
+    left: 70%;
+    top: -2.9rem;
     padding: 0.2rem 0.6rem;
     border-radius: 1rem;
     background-color: var(--global-text-color);
