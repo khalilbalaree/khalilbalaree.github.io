@@ -806,7 +806,29 @@
     });
   }
 
+  // Phones: the search field stays in the open menu; tapping it folds the menu away and
+  // leaves the search ready to type in. Opening the menu while typing closes the keyboard.
+  function setupMenuSearch() {
+    var t = document.querySelector(".navbar-toggler");
+    var menu = document.querySelector(".navbar-collapse");
+    var input = document.getElementById("navbar-search-input");
+    if (!t || !menu || !input) return;
+    t.addEventListener("click", function () {
+      if (document.activeElement === input) input.blur();
+    });
+    function fold() {
+      if (!menu.classList.contains("show") || menu.classList.contains("collapsing")) return;
+      t.click();
+      setTimeout(function () {
+        input.focus();
+      }, 0);
+    }
+    input.addEventListener("pointerdown", fold);
+    input.addEventListener("focus", fold);
+  }
+
   function init() {
+    setupMenuSearch();
     setupAppearance();
     setupFocusCards();
     setupReveals();

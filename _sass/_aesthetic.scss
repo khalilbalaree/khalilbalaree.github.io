@@ -2548,7 +2548,6 @@ body:has(.about-page) .site-footer {
   margin-top: 1.5rem;
 }
 
-
 // Header bar edge. The frosted layer (::before) keeps only the blur and the soft shadow; its
 // blurred edge isn't smoothed by every browser (Safari leaves it jagged at the corners), so a
 // plain 1px border is drawn on a separate layer (::after) right on top of it, which every
