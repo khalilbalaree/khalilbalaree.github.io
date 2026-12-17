@@ -2125,11 +2125,6 @@ swiper-container {
   box-shadow: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  // Its own compositing layer: without one, Safari on iOS draws the frosted layer below
-  // offset from the bar (the top of the pill clear, a blurred band shifted right and down),
-  // during scrolling and after it stops. The old auto-hide gave the bar this layer, which is
-  // why the glass broke only once the auto-hide was switched off.
-  will-change: transform;
 
   // The glass (and its shadow) lives on a layer behind the content rather than on the bar
   // itself. Safari stutters when it animates an element that carries a backdrop blur, a
@@ -2167,6 +2162,20 @@ swiper-container {
     max-width: none;
     padding-left: 1.25rem;
     padding-right: 1.25rem;
+  }
+}
+
+// iPhone and iPad Safari: the blur goes on the bar itself. On the layer behind, Safari draws
+// it offset from the bar once the page scrolls (the top of the pill clear, a blurred band
+// shifted right and down). The tint, sheen and shadow stay on that layer.
+@supports (-webkit-touch-callout: none) {
+  .navbar.fixed-top {
+    @include frosted(16px);
+
+    &::before {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
   }
 }
 
