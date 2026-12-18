@@ -14,7 +14,6 @@
       transition: transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     #navbar::before,
-    #navbar::after,
     #navbar > .container {
       transition: opacity 0.2s ease-out;
     }
@@ -24,7 +23,6 @@
       transition: transform 0.25s ease-in 0.6s;
     }
     #navbar.navbar-hidden::before,
-    #navbar.navbar-hidden::after,
     #navbar.navbar-hidden > .container {
       opacity: 0;
       transition: opacity 0.25s ease-in 0.6s;
@@ -33,10 +31,8 @@
       #navbar,
       #navbar.navbar-hidden,
       #navbar::before,
-      #navbar::after,
       #navbar > .container,
       #navbar.navbar-hidden::before,
-      #navbar.navbar-hidden::after,
       #navbar.navbar-hidden > .container {
         transition: none;
       }
@@ -48,7 +44,6 @@
       const navbar = document.getElementById('navbar');
       if (!navbar) return;
       const menu = document.getElementById('navbarNav');
-      const mobile = window.matchMedia('(max-width: 575.98px)');
       const hideAfter = 6; // px scrolled down before hiding
       const showAfter = 2; // px scrolled up before showing
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -84,25 +79,11 @@
         if (event.target === navbar && event.propertyName === 'transform') park();
       });
 
-      let intro;
-      let barBottom = navbar.offsetTop + barHeight;
       const update = () => {
         ticking = false;
         const y = window.scrollY;
         const menuOpen = menu && menu.classList.contains('show');
-        const active = menuOpen || navbar.contains(document.activeElement);
-        // Skip the delayed fade while the name or subtitle passes behind the mobile bar.
-        if (intro && mobile.matches && !active) {
-          const rect = intro.getBoundingClientRect();
-          if (!hidden) barBottom = navbar.offsetTop + navbar.offsetHeight;
-          if (rect.bottom > 0 && rect.top <= barBottom + 6) {
-            setHidden(true);
-            park();
-            lastY = y;
-            return;
-          }
-        }
-        if (y <= barHeight || active) {
+        if (y <= barHeight || menuOpen || navbar.contains(document.activeElement)) {
           setHidden(false);
           lastY = y;
         } else if (y - lastY > hideAfter) {
@@ -113,15 +94,6 @@
           lastY = y;
         }
       };
-
-      document.addEventListener('DOMContentLoaded', () => {
-        intro = document.querySelector('.about-title')?.closest('.post-header');
-        if (intro) {
-          update();
-          window.addEventListener('resize', update);
-          navbar.addEventListener('focusout', () => requestAnimationFrame(update));
-        }
-      });
 
       window.addEventListener(
         'scroll',
@@ -136,5 +108,33 @@
       // Tabbing into a hidden bar brings it back
       navbar.addEventListener('focusin', () => setHidden(false));
     })();
+  </script>
+{% elsif site.navbar_fixed and page.permalink == '/' %}
+  <style>
+    @media (max-width: 575.98px) {
+      #navbar.intro-overlap:not(:focus-within):not(:has(.show, .collapsing)) {
+        visibility: hidden;
+      }
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const navbar = document.getElementById('navbar');
+      const intro = document.querySelector('.about-title')?.closest('.post-header');
+      if (!navbar || !intro) return;
+
+      const mobile = window.matchMedia('(max-width: 575.98px)');
+      const update = () => {
+        if (!mobile.matches) return;
+        const title = intro.getBoundingClientRect();
+        const bar = navbar.getBoundingClientRect();
+        navbar.classList.toggle('intro-overlap', title.top <= bar.bottom + 6 && title.bottom > bar.top);
+      };
+      update();
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      window.addEventListener('pageshow', update);
+      new ResizeObserver(update).observe(intro);
+    });
   </script>
 {% endif %}
