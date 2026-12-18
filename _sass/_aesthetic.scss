@@ -2602,3 +2602,66 @@ html[data-theme="dark"] .navbar.fixed-top::after {
 .about-page .section-heading::after {
   display: none !important;
 }
+
+/* A continuous opaque surface keeps scrolling text out of the mobile header. */
+@media (max-width: 575.98px) {
+  #navbar.fixed-top {
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid var(--glass-edge);
+    border-radius: 0;
+    background: var(--global-bg-color, #fafaf7);
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #navbar.fixed-top::before,
+  #navbar.fixed-top::after {
+    content: none;
+  }
+
+  #navbar.fixed-top > .container {
+    padding: 0 15px;
+    column-gap: 10px;
+  }
+
+  #navbar.fixed-top .navbar-search {
+    flex: 1 1 0;
+    margin-right: 0;
+  }
+
+  #navbar.fixed-top #navbar-search-input,
+  #navbar.fixed-top .navbar-toggler {
+    height: 44px;
+    border-radius: 14px;
+    background: #eeefec;
+  }
+
+  #navbar.fixed-top .navbar-toggler {
+    width: 44px;
+    flex-shrink: 0;
+    border: 0 !important;
+  }
+
+  html[data-theme="dark"] #navbar.fixed-top #navbar-search-input,
+  html[data-theme="dark"] #navbar.fixed-top .navbar-toggler {
+    background: #1b1d24;
+  }
+
+  #navbar.fixed-top #navbar-search-input:focus,
+  #navbar.fixed-top .navbar-toggler:focus-visible {
+    outline: 2px solid var(--global-theme-color);
+    outline-offset: 1px;
+  }
+
+  #navbar .navbar-search-results,
+  #navbar .dropdown-menu {
+    background: var(--global-bg-color, #fafaf7);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
