@@ -109,32 +109,4 @@
       navbar.addEventListener('focusin', () => setHidden(false));
     })();
   </script>
-{% elsif site.navbar_fixed and page.permalink == '/' %}
-  <style>
-    @media (max-width: 575.98px) {
-      #navbar.intro-overlap:not(:focus-within):not(:has(.show, .collapsing)) {
-        visibility: hidden;
-      }
-    }
-  </style>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const navbar = document.getElementById('navbar');
-      const intro = document.querySelector('.about-title')?.closest('.post-header');
-      if (!navbar || !intro) return;
-
-      const mobile = window.matchMedia('(max-width: 575.98px)');
-      const update = () => {
-        if (!mobile.matches) return;
-        const title = intro.getBoundingClientRect();
-        const bar = navbar.getBoundingClientRect();
-        navbar.classList.toggle('intro-overlap', title.top <= bar.bottom + 6 && title.bottom > bar.top);
-      };
-      update();
-      window.addEventListener('scroll', update, { passive: true });
-      window.addEventListener('resize', update);
-      window.addEventListener('pageshow', update);
-      new ResizeObserver(update).observe(intro);
-    });
-  </script>
 {% endif %}
