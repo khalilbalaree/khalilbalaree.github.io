@@ -2298,90 +2298,112 @@ html.from-intro .navbar-brand {
 }
 
 // ---------------------------------------------------------------------------
-// Header: on wider screens, a compact capsule that hugs its contents, centred
-// ---------------------------------------------------------------------------
+/* Keep controls aligned with the page column on an opaque, full-width header. */
+#navbar.fixed-top {
+  left: 0;
+  right: 0;
+  max-width: none;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#navbar.fixed-top,
+#navbar .navbar-search-results,
+#navbar .dropdown-menu {
+  background: var(--global-bg-color, #fafaf7);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+#navbar.fixed-top::before {
+  content: none;
+}
+
+#navbar.fixed-top > .container {
+  max-width: $max-content-width;
+  padding: 0 15px;
+  column-gap: 12px;
+}
+
+#navbar .navbar-search {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 19rem;
+  margin: 0;
+}
+
+#navbar #navbar-search-input,
+#navbar #appearance-toggle,
+#navbar .navbar-toggler {
+  height: 44px;
+  border-radius: 22px;
+  background: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color) !important;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.035);
+}
+
+#navbar #navbar-search-input:focus,
+#navbar button:focus-visible,
+#navbar .nav-link:focus-visible {
+  outline: 2px solid var(--global-theme-color);
+  outline-offset: 2px;
+}
+
+#navbar .navbar-toggler {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+#navbar #appearance-toggle {
+  padding: 0 14px;
+}
 
 @media (min-width: 576px) {
-  .navbar.fixed-top {
-    left: 0;
-    right: 0;
-    width: fit-content;
-    max-width: calc(100% - 2rem);
-    // Concentric corners: the bar is 48px tall with a 24px radius, and the pills inside
-    // (search field, colour button) are 36px tall with an 18px radius, inset 6px on every side
-    height: 48px;
-    padding: 0;
-    border-radius: 24px;
+  #navbar .navbar-collapse {
+    flex: 0 0 auto;
+  }
 
-    > .container {
-      height: 100%;
-      gap: 0.25rem;
-      padding-left: 1.4rem;
-      padding-right: 6px;
-    }
+  #navbar .navbar-nav {
+    align-items: center;
+    gap: clamp(14px, 3vw, 34px);
+  }
 
-    > .container:has(.navbar-search) {
-      padding-left: 6px;
-    }
+  #navbar .nav-link {
+    padding: 10px 0;
+    font-family: "Fraunces", "Iowan Old Style", Georgia, serif;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
 
-    #navbar-search-input {
-      height: 36px;
-      border-radius: 18px;
-    }
-
-    #appearance-toggle {
-      height: 36px;
-      border-radius: 18px;
-    }
-
-    .appearance-container {
-      margin-left: 0.25rem;
-    }
-
-    // A hairline between the name (or search) and the links
-    .navbar-collapse {
-      flex-grow: 0;
-
-      &::before {
-        content: "";
-        align-self: center;
-        width: 1px;
-        height: 1.1rem;
-        margin: 0 0.9rem 0 0.75rem;
-        background-color: var(--glass-edge);
-      }
-    }
+  #navbar .active > .nav-link {
+    color: var(--global-theme-color);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 6px;
   }
 }
 
-// Phones: the same concentric corners (52px bar, 26px radius; 40px pills inset 6px)
 @media (max-width: 575.98px) {
-  .navbar.fixed-top {
-    padding: 6px 0;
-    border-radius: 26px;
+  #navbar.fixed-top {
+    padding: 9px 0;
+  }
 
-    > .container {
-      padding-left: 6px;
-      padding-right: 6px;
-    }
+  #navbar .navbar-search {
+    max-width: none;
+  }
 
-    > .container:not(:has(.navbar-search)) .navbar-brand.title {
-      margin-left: 0.9rem;
-    }
-
-    #navbar-search-input {
-      height: 40px;
-      border-radius: 20px;
-    }
-
-    .navbar-toggler {
-      width: 40px;
-      height: 40px;
-    }
+  #navbar .navbar-search-results {
+    left: 15px;
+    right: 15px;
+    margin-top: 6px;
   }
 }
 
-// ---------------------------------------------------------------------------
 // Corner shape: a soft superellipse, a little rounder than a squircle, everywhere.
 // Browsers with corner-shape (Chrome, Edge) use it on every rounded box; others (Safari,
 // Firefox) show plain rounded corners. Nothing is masked or drawn: it is all native.
@@ -2564,38 +2586,6 @@ body:has(.about-page) .site-footer {
 
 body:has(.about-page) .site-footer {
   margin-top: 1.5rem;
-}
-
-// Header bar edge. The frosted layer (::before) keeps only the blur and the soft shadow; its
-// blurred edge isn't smoothed by every browser (Safari leaves it jagged at the corners), so a
-// plain 1px border is drawn on a separate layer (::after) right on top of it, which every
-// browser anti-aliases, covering the rough edge with one smooth line
-html .navbar.fixed-top::before {
-  border-color: transparent;
-  box-shadow:
-    0 1px 2px rgba(15, 23, 42, 0.04),
-    0 10px 28px -8px rgba(15, 23, 42, 0.12);
-}
-
-html .navbar.fixed-top::after {
-  content: "";
-  position: absolute;
-  inset: -1px; // exactly over the frosted layer's outer edge
-  z-index: -1;
-  border: 1px solid rgba(23, 32, 51, 0.1);
-  border-radius: inherit;
-  background: none;
-  pointer-events: none;
-}
-
-html[data-theme="dark"] .navbar.fixed-top::before {
-  box-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.3),
-    0 12px 30px -8px rgba(0, 0, 0, 0.55);
-}
-
-html[data-theme="dark"] .navbar.fixed-top::after {
-  border-color: rgba(255, 255, 255, 0.1);
 }
 
 // No divider line beside the section headings
