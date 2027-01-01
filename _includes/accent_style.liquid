@@ -6,16 +6,6 @@
 <script>
   (() => {
     try {
-      // Reveal the name only on arrival from About. The header itself switches with the page.
-      {% if page.permalink == '/' %}
-      window.addEventListener('pagehide', () => sessionStorage.setItem('left-intro', String(Date.now())));
-      {% else %}
-      const left = Number(sessionStorage.getItem('left-intro'));
-      sessionStorage.removeItem('left-intro');
-      if (left && Date.now() - left < 5000) document.documentElement.classList.add('from-intro');
-      {% endif %}
-    } catch (e) {}
-    try {
       const a = localStorage.getItem('accent') || 'amber'; // brown is the default
       if (a !== 'teal') document.documentElement.setAttribute('data-accent', a);
     } catch (e) {}
